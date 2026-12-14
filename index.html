@@ -1,255 +1,138 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eaf2ed">
-  <meta name="description" content="조수현의 소개, 독서와 교육에 대한 관심사, 주요 활동과 프로젝트를 모은 개인 홈페이지입니다.">
-  <title>조수현 | 개인 홈페이지</title>
-  <style>
-    /* 00. 공통 스타일: 타입 선택자로 제목, 본문과 링크의 기본 디자인 지정 */
-    :root { color-scheme: light; --ink:#21352f; --muted:#587068; --green:#286c55; --line:#dce6e0; --paper:#fff; --bg:#f5f8f6; --radius:20px; }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif; font-size:16px; line-height:1.8; overflow-wrap:anywhere; }
-    h1, h2, h3 { line-height:1.35; letter-spacing:-.04em; }
-    h1 { font-size:clamp(3rem, 8vw, 5.3rem); margin:.5rem 0 1rem; font-weight:800; }
-    h2 { font-size:clamp(1.35rem, 3vw, 1.75rem); margin:0 0 1.3rem; }
-    h3 { font-size:1.12rem; margin:0 0 .5rem; }
-    p { margin:0 0 .8rem; }
-    p:last-child { margin-bottom:0; }
-    a { color:var(--green); text-underline-offset:4px; }
-    a:focus-visible { outline:3px solid #398567; outline-offset:4px; border-radius:3px; }
-    ::selection { background:#cfecdc; }
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조수현의 작업실 | 인터넷자원론</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1080px,90%);background:#faf9f5;color:#232945;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;letter-spacing:-.03em}a{color:inherit;text-decoration:none}header,nav,footer,.bar{display:flex;align-items:center;gap:22px;flex-wrap:wrap}header,footer,.bar{justify-content:space-between}header,footer{padding:23px 0;border-bottom:1px solid #deded9;font-size:14px}header b{font-size:18px}header b:before{content:'✳';color:#7260bc;margin-right:9px}h1,h2,h3,p{margin:0}section{margin:44px 0}h1{font-size:clamp(32px,4vw,48px);letter-spacing:-.06em;margin:6px 0}p{color:#56596b}small{letter-spacing:.1em;font-weight:700;font-size:12px}h2{font-size:23px}h3{font-size:19px}.pair,#list{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:17px}.pair a{padding:30px;border-radius:22px;background:#26305e;color:white;position:relative}.pair a+a{background:#dcecdf;color:#184c40}.pair p{color:inherit;max-width:68%;font-size:15px;min-height:64px}.pair h3{font-size:32px;margin:14px 0 3px}.pair strong{display:inline-block;margin-top:18px;font-size:14px}.pair svg{width:29%;position:absolute;right:5%;top:25%}#list{grid-template-columns:repeat(3,1fr);gap:12px}#list a{border:1px solid #e3e2df;background:white;padding:20px;border-radius:15px}#list p{font-size:14px;margin-top:6px}#list small{color:#66559d}#list h3{margin-top:10px}#list a:hover,.pair a:hover{box-shadow:0 0 0 2px #9083d1}input,button{font:inherit;font-size:14px;border:1px solid #dad9df;border-radius:24px;padding:9px 16px;background:white;color:inherit;max-width:100%}button{cursor:pointer}button[aria-pressed=true]{background:#273159;color:white}#filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}#about{border-block:1px solid #deded9;padding:30px 0;margin-bottom:0}#about p{margin:10px 0}footer a,nav a:hover{text-decoration:underline}summary{cursor:pointer;font-weight:bold}#count{color:#7260bc;font-size:16px}
+@media(max-width:850px){#list{grid-template-columns:1fr 1fr}.pair{grid-template-columns:1fr}.pair svg{max-width:140px}}@media(max-width:570px){#list{grid-template-columns:1fr}nav{gap:13px}header,.bar{gap:10px}section{margin:30px 0}.pair a{padding:22px}.pair p{font-size:14px}.pair svg{top:31%}input{width:100%}}
+#about{border-top:0;margin-top:12px;padding:28px 0}#about p{max-width:760px;line-height:1.85}summary{color:#615292;font-size:15px}#list .category{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:20px;margin:23px 0 2px}#list .category:first-child{margin-top:8px}.category:after{content:"";height:1px;background:#d9d9e1;flex:1}.category span{color:#5d508c;background:#edeaf7;padding:2px 10px;border-radius:20px;font-size:13px}#list h4{font-size:18px;margin:0;padding-right:20px}#list a{position:relative}#list a:after{content:"";position:absolute;right:17px;top:21px;width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366559d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71'/%3E%3C/svg%3E")}#list a[data-external] h4:after{content:"외부";font-size:11px;color:#6b6088;margin-left:8px;white-space:nowrap}section{scroll-margin-top:16px}
 
-    /* 01. header: 페이지 첫 화면에서 이름과 소개를 강조 */
-    header { background:linear-gradient(125deg, #e5f1e9, #f4f7ec 80%); border-bottom:1px solid #d8e7dc; }
-    .header-inner { width:min(100% - 3rem, 1040px); margin:auto; padding:clamp(4rem, 10vw, 7.5rem) 0 clamp(3.5rem, 8vw, 6rem); }
-    .eyebrow { font-weight:800; letter-spacing:.15em; color:var(--green); font-size:.82rem; text-transform:uppercase; }
-    .intro-line { max-width:700px; color:#445e52; font-size:clamp(1.08rem, 2.5vw, 1.42rem); line-height:1.8; word-break:keep-all; }
 
-    /* 02. nav: 내부 섹션 앵커 링크 */
-    nav { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); }
-    .nav-inner { display:flex; flex-wrap:wrap; gap:.3rem .6rem; align-items:center; width:min(100% - 3rem,1040px); margin:auto; padding:.8rem 0; }
-    nav a { display:inline-block; padding:.34rem .8rem; border-radius:999px; text-decoration:none; font-size:.93rem; font-weight:700; color:#405b4f; transition:background .2s ease,color .2s ease; }
-    nav a:hover { color:#174a37; background:#ecf4ee; }
+#about small,.notes small{color:#68579c}
 
-    /* 03. main과 section: 고유 ID는 아래 각 section에 지정 */
-    main { width:min(100% - 3rem,1040px); margin:0 auto; padding:2.4rem 0 5rem; }
-    section { padding:clamp(1.5rem, 4vw, 2.5rem); margin-bottom:1.25rem; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); box-shadow:0 8px 26px rgba(23,63,43,.035); }
-    section[id] { scroll-margin-top:5.5rem; }
-    .section-kicker { display:block; margin-bottom:.4rem; color:#6b8377; font-size:.75rem; font-weight:800; letter-spacing:.12em; }
-    .section-copy { max-width:780px; }
-    .content-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-    .info-card { padding:1.35rem; border:1px solid #e5ede7; background:#f9fbf9; border-radius:14px; }
-    .info-card p { color:#50665b; }
-    .activities-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.notes article{padding:22px 24px;border-radius:16px;background:white;border:1px solid #e4e1db}
+.notes h3{margin:6px 0}.notes p{font-size:15px;line-height:1.8}
+#interests .notes{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#interests article{background:none;border:0;border-top:2px solid #c4b9e5;border-radius:0;padding:10px 0}
+#interests article:nth-child(2){border-color:#95beac}#interests article:last-child{border-color:#dfa982}
+#activities article:nth-child(2) small,#activities article:nth-child(3) small{color:#296552}
+@media(max-width:740px){.notes,#interests .notes{grid-template-columns:1fr;gap:12px}nav{flex-wrap:wrap;gap:10px 16px}#interests article{padding:4px 0}.notes article{padding:17px}}
+#contact{background:#eeecf7;border-radius:20px;padding:clamp(22px,4vw,42px);margin-bottom:0}
+#contact small{color:#63568e}#contact p{margin:6px 0 16px}
+.contact-link{display:inline-block;font-weight:650;text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere;max-width:100%}
+footer{border:0;color:#56596b}
+#about{display:grid;grid-template-columns:minmax(0,1fr) 31%;gap:3%;align-items:center}
+.desk{width:100%;display:block;max-width:345px;justify-self:center}
+@media(max-width:740px){#about{grid-template-columns:1fr;gap:10px}.desk{width:62%;max-width:220px}}
+</style>
+<header><b>조수현의 작업실</b><nav><a href="#about">소개</a><a href="#interests">관심사</a><a href="#activities">주요 활동</a><a href="#final">기말 프로젝트</a><a href="#projects">수업 실습</a><a href="#contact">연락처</a></nav></header>
+<main>
+<section id="about">
+<div><small>공주대학교 사범대학　/　환경교육과 · 문헌정보교육과</small>
+<h1>안녕하세요, 조수현입니다.</h1>
+<p>환경교육을 전공하고 문헌정보교육을 복수전공하고 있습니다. 학생들이 책을 읽다가 떠올린 질문을 들고 찾아올 수 있는 사서교사가 되고 싶습니다.</p></div>
+<svg class="desk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 196" aria-hidden="true">
+<path fill="#eeebf8" d="M28 161C-4 116 64 94 92 57S168 4 221 32s39 53 89 65 43 70 4 70H50Z"/>
+<g fill="#9282ce"><path d="M62 32q1 12 11 13-10 1-11 13-1-12-11-13 10-1 11-13M280 52q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10"/><circle cx="78" cy="27" r="3"/></g>
+<g transform="rotate(-7 180 106)">
+<rect x="94" y="45" width="162" height="103" rx="9" fill="#293357"/>
+<rect x="101" y="52" width="148" height="89" rx="4" fill="#bcb2ec"/>
+<rect x="120" y="66" width="109" height="61" rx="4" fill="#fffdf9"/>
+<path stroke="#e3def6" stroke-width="2" d="M120 78h109"/>
+<circle cx="128" cy="72" r="2" fill="#e09379"/><circle cx="135" cy="72" r="2" fill="#efc272"/><circle cx="142" cy="72" r="2" fill="#67a990"/>
+<g stroke-linecap="round" stroke-width="4"><path stroke="#8273bc" d="M133 90h32m-32 20h48"/><path stroke="#69a490" d="M146 100h40"/><path stroke="#e99c73" d="M176 90h15m5 10h12"/></g>
+<path fill="#8e89bc" d="M94 146h162l19 26H75Z"/><path fill="#37416b" d="M75 172h200q0 6-6 6H81q-6 0-6-6"/>
+<path fill="#565b89" d="M104 150h142l7 11H97Z"/><path fill="#dcd7f5" d="M156 163h38l2 6h-42Z"/>
+</g>
+<g fill="none" stroke="#417765" stroke-width="3"><path d="M51 126Q59 88 42 73m11 38 21-20m-19 29-24-20"/></g>
+<path fill="#57937a" d="M51 90Q19 88 24 58q31 1 27 32M57 108q-1-31 29-32-1 28-29 32"/>
+<path fill="#8ebb96" d="M47 116Q14 119 13 92q29-2 34 24M55 92Q48 63 67 57q9 19-12 35"/>
+<path fill="#dc8967" d="M28 125h49l-6 34q-1 5-6 5H40q-5 0-6-5Z"/><rect x="24" y="119" width="57" height="11" rx="4" fill="#f1af82"/>
+<circle cx="304" cy="135" r="33" fill="#cfcae9"/>
+<circle cx="324" cy="134" r="11" stroke="#487d70" stroke-width="7" fill="none"/>
+<circle cx="301" cy="133" r="25" fill="#518c7a"/><circle cx="301" cy="133" r="20" fill="#fff9e7"/><circle cx="301" cy="133" r="17" fill="#a2694e"/>
+<path d="M291 128q3-8 12-6" fill="none" stroke="#edc29c" stroke-linecap="round" stroke-width="3"/>
+<g transform="rotate(-18 300 173)"><rect x="267" y="169" width="66" height="8" rx="2" fill="#edb452"/><path fill="#f4cea2" d="M267 169v8l-12-4Z"/><path fill="#313856" d="M260 171v4l-6-2Z"/><path stroke="#424874" stroke-width="4" d="M325 169v8"/></g></svg>
+</section>
+<section id="interests"><h2>관심사</h2><div class="notes">
+<article><h3>독서와 기록</h3><p>마음에 남은 문장 옆에 생각을 적어 둡니다. 같은 책을 읽은 친구가 어떤 구절에서 멈췄는지 듣는 것도 좋아합니다.</p></article>
+<article><h3>환경과 사회</h3><p>환경문제를 둘러싼 사람들의 입장이 왜 다른지, 그 차이를 수업에서 어떻게 다룰지 고민합니다.</p></article>
+<article><h3>학교도서관</h3><p>학생이 궁금한 주제를 스스로 탐구할 수 있도록 책과 자료를 소개하고, 정보의 출처를 함께 살펴보는 수업에 관심이 있습니다.</p></article>
+</div></section>
+<section id="activities"><h2>주요 활동</h2><div class="notes">
+<article><small>01　교육실습</small><h3>어떤 정보를 믿을 수 있을까?</h3><p>고등학교 2학년 학생들과 디젤게이트를 다룬 세 가지 자료를 비교했습니다. 자료가 언제, 누구에 의해, 어떤 목적으로 작성됐는지 살펴보며 신뢰성을 판단하는 팩트체크 수업을 진행했습니다.</p></article>
+<article><small>02　학교도서관</small><h3>꽃을 주제로 꾸민 도서관</h3><p>교육실습 중 『어쩌다 보니 꽃』을 읽고 꽃을 주제로 한 도서관 행사를 준비했습니다. 예산에 맞춰 준비물을 구입하고 홍보 포스터와 전시를 마련한 뒤 점심시간에 학생들을 만났습니다.</p></article>
+<article><small>03　환경교육</small><h3>오픈사이언스 체험 부스</h3><p>‘찾아라! 에코볼트!!’ 부스에서 참가자들과 건전지 잔량 측정기를 만들었습니다. 양말목을 엮어 키링을 만드는 새활용 체험도 진행했습니다.</p></article>
+<article><small>04　교편부</small><h3>학과의 이야기를 담은 『샛강』</h3><p>교편부에서 부원과 차장, 부장으로 활동하며 학과의 한 해를 기록했습니다. 『샛강』 29호를 준비하면서 학우들이 보내온 행사 사진과 소감문을 모아 주제별로 정리했습니다.</p></article>
+</div></section>
+<section id="final"><h2>기말 프로젝트</h2><div class="pair">
+<a href="취향록.html" target="_blank" rel="noopener"><small>01　/　자율 선정</small><h3>취향록</h3><p>관람과 감상, 구매 기록을 작품별로 모으고 매달 취미에 쓴 시간과 비용을 돌아봅니다.</p><strong>취향록 열기 ↗</strong>
+<svg viewBox="0 0 160 160" aria-hidden="true"><g transform="rotate(-15 80 80)"><rect x="14" y="34" width="132" height="93" rx="10" fill="#b7adfa"/><path stroke="#26305e" stroke-width="2" stroke-dasharray="5 4" d="M111 34v93"/><path fill="#26305e" d="M64 52l8 19 21 2-16 14 5 21-18-11-19 11 5-21-16-14 21-2Z"/><path stroke="#26305e" stroke-width="4" d="M124 54v52m9-52v52"/></g></svg></a>
+<a href="https://script.google.com/macros/s/AKfycbymbpYDMbjqy1JumEWMOhnCmQKCYjS6Nu8EnG0QVYOxBv2H4kJEl6F5smvoEpKvQI5L/exec" target="_blank" rel="noopener"><small>02　/　Google Apps Script</small><h3>사이책장</h3><p>내 책장에 독서 기록을 남기고 친구와 함께 채운 서재에서 책과 감상을 나눕니다.</p><strong>사이책장 열기 ↗</strong>
+<svg viewBox="0 0 160 160" aria-hidden="true"><path fill="#213f39" d="M76 110V38l20 15h20l20-15v72Z"/><path fill="none" stroke="#fff9df" stroke-width="3" d="M87 75q5-8 10 0m18 0q5-8 10 0m-23 6q4 5 8 0"/><g stroke-width="6" fill="#fff7df"><rect x="15" y="113" width="127" height="21" rx="5" stroke="#347766"/><rect x="23" y="90" width="97" height="20" rx="5" stroke="#df8554"/><rect x="12" y="67" width="68" height="20" rx="5" stroke="#dba135"/></g></svg></a>
+</div></section>
+<section id="projects"><div class="bar"><h2>수업 실습 <span id="count" aria-live="polite"></span></h2><input type="search" placeholder="실습 이름이나 내용 검색" aria-label="실습 검색"></div><div id="filters"></div><div id="list"></div></section>
+<section id="contact" aria-labelledby="contact-title">
+<small>CONTACT</small>
+<h2 id="contact-title">연락처</h2>
+<p>문의나 연락은 아래 이메일로 보내주세요.</p>
+<a class="contact-link" href="mailto:sallyryan00@gmail.com">sallyryan00@gmail.com</a>
+</section>
+</main>
+<footer><span>© 2026 조수현 · 개인 홈페이지</span><a href="#">맨 위로 ↑</a></footer>
+<script>
+// 새 실습은 [분류, 제목, 설명, 파일명 또는 공유 주소] 한 줄을 추가합니다.
+const items=[
+['학습 도구','수준별 독해 지원 앱','읽기 자료를 학생의 학년과 독해 수준에 맞게 재구성하고, 어휘 설명과 이해도 확인 퀴즈를 제공하는 학습 도구입니다.','수준별읽기.html'],
+['학습 도구','알뜰 장보기 미션','정해진 예산 안에서 장을 보고 영수증을 확인하며 물건을 고른 이유를 적습니다.','알뜰장보기.html'],
+["학급 운영", "칭찬 포인트 상점", "칭찬 포인트를 모아 학급 상점에서 원하는 보상을 구매합니다.", "https://script.google.com/macros/s/AKfycbyZkrNdwQL4zdiN1l208pP1BRXYJiOGvVAGnP-t6oBsvLG18MKpnKltT9vT3QkeaXBs/exec"],
+["학급 운영", "우리 반 소식통", "학급 공지와 알림장, 다가오는 일정을 한곳에서 확인합니다.", "https://script.google.com/macros/s/AKfycbyYJTqCbWGPzVevJu-WjJefcsc_aTKwGbFn0oFNK15R0pUu8rEefqfYYaZ2n_2P9cM/exec"],
+["학습 도구", "나의 활동성향 검사", "설문을 통해 탐구·표현·협력·계획 중 어떤 활동을 선호하는지 알아봅니다.", "https://script.google.com/macros/s/AKfycbzFtWjKjhdcr1oY0VF_UT43VRGK0VXm1tKIQd4aDhcIYZq4KFEEJa0HtW_hyHWm-avc/exec"],
+["학급 운영", "반티 사이즈 조사", "학생 번호와 사이즈를 선택하고 크기별 주문 수량을 확인합니다.", "https://script.google.com/macros/s/AKfycbwbEmml46_IuxCf39yd1M7mv3eEzLscQ514MR0hjx4bNNNuvwEtnR-PIDqO0oQ8C3YQ/exec"],
+["학습 도구", "가상 미술관", "캐릭터를 움직여 전시 공간을 둘러보고 친구들의 작품을 감상합니다.", "https://script.google.com/macros/s/AKfycbwFKAoh0uA4uI3Sdsq0UU0nO6TRx22KCHRPlwgIveV2xXHOhKkywYtJWguAmYnCxMWZ/exec"],
+["학급 운영", "비밀 우체통", "선생님에게 직접 말하기 어려운 고민을 편지로 전합니다.", "https://script.google.com/macros/s/AKfycbz35saZr1OpHO9wUEzQhTFbSwdViHOdLy_WVTQenjZScL82-XjvRPTRSexNen84-0_e/exec"],
+["학급 운영", "우리 반 생일달력", "친구들의 생일을 월별로 살펴보고 다음 생일까지 남은 날을 확인합니다.", "https://script.google.com/macros/s/AKfycbwFTr7bcKseAeZF_ru2-1tAslrh2ZyC8OtJ0ymquv6iHyxLKkQsn4mavJIQQ-_hSjU4/exec"],
+["생활 도구", "스마트 영수증 가계부", "영수증에서 결제 정보를 읽어 지출 내역을 항목별로 정리합니다.", "https://script.google.com/macros/s/AKfycbyYBnfAmypw8In8-oU1ViWHj8Kwlgaa7WUzPJyoGfWX0G0PahlBaQrRjD0I-24HrWu0Gg/exec"],
 
-    /* 04. projects: 여러 프로젝트에 재사용 가능한 class 선택자 */
-    .project-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-    .project-card { min-width:0; padding:1.6rem; border-radius:15px; background:#f7faf7; border:1px solid #dce9df; display:flex; flex-direction:column; gap:.7rem; }
-    .project-card p { color:#50665b; flex:1; }
-    .project-link { display:inline-flex; align-items:center; justify-content:center; align-self:flex-start; text-decoration:none; padding:.64rem 1.1rem; background:var(--green); color:#fff; border-radius:9px; font-weight:700; transition:background .2s ease; }
-    .project-link:hover { background:#195039; }
-    .contact-link { font-weight:700; font-size:clamp(1rem,2.2vw,1.2rem); }
-
-    /* 05. footer: 제작 정보 */
-    footer { padding:2.2rem 1.5rem; text-align:center; color:var(--muted); border-top:1px solid var(--line); font-size:.88rem; }
-
-    /* 06. 반응형: 태블릿과 스마트폰 */
-    @media (max-width:800px) {
-      .activities-grid { grid-template-columns:1fr; }
-    }
-    @media (max-width:600px) {
-      html { scroll-padding-top:7rem; }
-      .header-inner, .nav-inner, main { width:min(100% - 2rem,1040px); }
-      .header-inner { padding:3.6rem 0 3.2rem; }
-      .intro-line { line-height:1.7; }
-      .nav-inner { gap:.15rem; padding:.6rem 0; }
-      nav a { padding:.3rem .55rem; font-size:.83rem; }
-      main { padding:1.2rem 0 3rem; }
-      section { padding:1.45rem; margin-bottom:.9rem; border-radius:16px; scroll-margin-top:7rem; }
-      .content-grid, .project-list { grid-template-columns:1fr; }
-      .info-card, .project-card { padding:1.15rem; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      html { scroll-behavior:auto; }
-      *, *::before, *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
-    }
-  </style>
-</head>
-<body>
-  <!-- HEADER: 이름 및 대표 소개 -->
-  <header id="header">
-    <div class="header-inner">
-      <span class="eyebrow">Personal Homepage</span>
-      <h1>조수현</h1>
-      <p class="intro-line">교육과 독서에 관심을 두고, 배움의 경험을 기록하고 탐구하는 대학생입니다.</p>
-    </div>
-  </header>
-
-  <!-- NAV: 각 본문 섹션으로 이동하는 메뉴 -->
-  <nav id="nav" aria-label="페이지 주요 메뉴">
-    <div class="nav-inner">
-      <a href="#about">소개</a>
-      <a href="#interests">관심사</a>
-      <a href="#activities">주요 활동</a>
-      <a href="#projects">프로젝트</a>
-      <a href="#contact">연락처</a>
-    </div>
-  </nav>
-
-  <main id="main">
-    <!-- SECTION: about | 소개 -->
-    <section id="about" aria-labelledby="about-title">
-      <span class="section-kicker">01 / ABOUT</span>
-      <h2 id="about-title">소개</h2>
-      <div class="section-copy">
-        <p>안녕하세요. 환경교육을 공부하며 교육 현장과 배움의 방식에 관심을 갖고 있는 대학생 조수현입니다.</p>
-        <p>다양한 교육 경험을 살펴보고, 읽고 조사한 내용을 글로 정리하면서 생각을 발전시키는 일을 좋아합니다.</p>
-      </div>
-    </section>
-
-    <!-- SECTION: interests | 관심사 -->
-    <section id="interests" aria-labelledby="interests-title">
-      <span class="section-kicker">02 / INTERESTS</span>
-      <h2 id="interests-title">관심사</h2>
-      <div class="content-grid">
-        <div class="info-card">
-          <h3>독서와 기록</h3>
-          <p>책을 통해 새로운 관점과 질문을 만나고, 읽은 내용을 바탕으로 생각을 정리하는 것을 즐깁니다.</p>
-        </div>
-        <div class="info-card">
-          <h3>교육과 학교도서관</h3>
-          <p>독서교육과 정보 활용 교육, 학생의 탐구와 성장을 돕는 학교도서관 환경에 관심이 있습니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION: activities | 주요 활동 -->
-    <section id="activities" aria-labelledby="activities-title">
-      <span class="section-kicker">03 / ACTIVITIES</span>
-      <h2 id="activities-title">주요 활동</h2>
-      <div class="activities-grid">
-        <div class="info-card">
-          <h3>교육실습</h3>
-          <p>학교 현장에서 수업과 학생 지도를 경험하며 교육에 대한 고민을 구체화했습니다.</p>
-        </div>
-        <div class="info-card">
-          <h3>교육·도서관 관련 탐구</h3>
-          <p>학교도서관 운영, 독서교육 및 정보 활용 교육에 관한 자료를 조사하고 과제를 수행했습니다.</p>
-        </div>
-        <div class="info-card">
-          <h3>체험 부스 운영</h3>
-          <p>환경교육 관련 행사에서 참여자가 직접 만들고 배우는 활동을 운영했습니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION: projects | 프로젝트 / article 클래스는 항목 추가 시 재사용 -->
-    <section id="projects" aria-labelledby="projects-title">
-      <span class="section-kicker">04 / PROJECTS</span>
-      <h2 id="projects-title">프로젝트</h2>
-      <div class="project-list">
-        <article class="project-card">
-          <h3>오늘의 할 일 관리</h3>
-          <p>하루의 할 일을 기록하고 완료 여부를 확인하며 일정을 정리하는 웹 프로젝트입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="오늘의 할 일.html" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-          <article class="project-card">
-          <h3>디지털 도장</h3>
-          <p>공문서, 학급서류, 디지털 평가표 등에 사용할 이미지 형태의 디지털도장(스캔본)과 사인을 만들어주는 웹 프로젝트입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="디지털도장.html" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-        <article class="project-card">
-          <h3>마음 글귀 앱</h3>
-          <p>사용자의 감정을 기반으로 그에 맞는 명언을 보여주는 웹 프로젝트입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="마음글귀.html" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-        <article class="project-card">
-          <h3>카드 뒤집기 게임</h3>
-          <p>귀여운 동물 카드의 짝을 맞추며 초등 저학년 학생들의 집중력과 기억력을 자연스럽게 길러주는 맞춤형 학습 웹게임입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="동물짝맞추기.html" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-        <article class="project-card">
-          <h3>사지선다 퀴즈</h3>
-          <p>귀여운 동물 카드의 짝을 맞추며 초등 저학년 학생들의 집중력과 기억력을 자연스럽게 길러주는 맞춤형 학습 웹게임입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="독도의날퀴즈.html" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-        <article class="project-card">
-          <h3>도형 학습 도구</h3>
-          <p>종이교구로는 보기 어려웠던 도형의 회전과 뒤집기를, 직접 돌려 보고 퀴즈로 확인하며 익히는 디지털 수학교구입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="도형회전교구.html" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-        <article class="project-card">
-          <h3>한눈에 보는 조선 연표</h3>
-          <p>조선시대 주요 사건을 시간 순서대로 한 화면에 펼쳐 보고, 간단한 설명을 띄워주는 인터랙티브 연표 웹앱입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="한눈에보는조선연표.html" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-        <article class="project-card">
-          <h3>디지털 리터러시 자기평가 레이더 차트</h3>
-          <p>학생의 사전·사후 역량평가 결과를 레이더 차트로 시각화하여 영역별 성장과 변화를 한눈에 비교할 수 있는 앱입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="자기평가레이더차트.html" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-        <article class="project-card">
-          <h3>주사위 시뮬레이션</h3>
-          <p>학생의 사전·사후 역량평가 결과를 레이더 차트로 시각화하여 영역별 성장과 변화를 한눈에 비교할 수 있는 앱입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="주사위시뮬레이션.html" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-        <article class="project-card">
-          <h3>속담 맞히기</h3>
-          <p>학생의 사전·사후 역량평가 결과를 레이더 차트로 시각화하여 영역별 성장과 변화를 한눈에 비교할 수 있는 앱입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="속담맞히기.html" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-        <article class="project-card">
-          <h3>수학 대모험</h3>
-          <p>학생의 사전·사후 역량평가 결과를 레이더 차트로 시각화하여 영역별 성장과 변화를 한눈에 비교할 수 있는 앱입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="수학대모험.html" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-        <article class="project-card">
-          <h3>시계 읽기</h3>
-          <p>학생의 사전·사후 역량평가 결과를 레이더 차트로 시각화하여 영역별 성장과 변화를 한눈에 비교할 수 있는 앱입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="시계읽기.html" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-        <article class="project-card">
-          <h3>캐치마인드</h3>
-          <p>학생의 사전·사후 역량평가 결과를 레이더 차트로 시각화하여 영역별 성장과 변화를 한눈에 비교할 수 있는 앱입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="https://share.gemini.google/BjrlT7Azjwr7" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-        <article class="project-card">
-          <h3>칼로리 분석기</h3>
-          <p>학생의 사전·사후 역량평가 결과를 레이더 차트로 시각화하여 영역별 성장과 변화를 한눈에 비교할 수 있는 앱입니다.</p>
-          <!-- HTML 파일을 같은 폴더에 두거나, href를 실제 웹 주소로 변경하세요. -->
-          <a class="project-link" href="https://claude.ai/artifact/AKtEvR4ZMebbDnyt4iLWLM" target="_blank">프로젝트 보기 ↗</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- SECTION: contact | 연락처 -->
-    <section id="contact" aria-labelledby="contact-title">
-      <span class="section-kicker">05 / CONTACT</span>
-      <h2 id="contact-title">연락처</h2>
-      <p>문의나 연락은 아래 이메일로 보내주세요.</p>
-      <a class="contact-link" href="mailto:sallyryan00@gmail.com">sallyryan00@gmail.com</a>
-    </section>
-  </main>
-
-  <!-- FOOTER: 제작 정보 -->
-  <footer id="footer">
-    <p>© 2026 조수현 · 개인 홈페이지</p>
-  </footer>
-</body>
-</html>
+['학습 도구','KDC 카드게임','카드로 한국십진분류법의 주제와 분류 기호를 익힙니다.','kdc카드게임.html'],
+['학습 도구','도형 회전 교구','평면도형을 돌리거나 뒤집어 모양의 변화를 확인합니다.','도형회전교구.html'],
+['학습 도구','한눈에 보는 조선 연표','연표에서 사건을 선택해 조선 시대의 흐름을 살펴봅니다.','한눈에보는조선연표.html'],
+['학습 도구','시계 읽기','시침과 분침의 위치를 보고 시각을 읽는 연습을 합니다.','시계읽기.html'],
+['게임·퀴즈','독도의 날 퀴즈','독도에 관한 사지선다 문제를 풀고 정답을 확인합니다.','독도의날퀴즈.html'],
+['게임·퀴즈','동물 짝 맞추기','뒤집은 카드의 위치를 기억해 같은 동물끼리 짝을 찾습니다.','동물짝맞추기.html'],
+['게임·퀴즈','수학 대모험','연산 문제를 풀면서 모험을 이어 갑니다.','수학대모험.html'],
+['게임·퀴즈','속담 맞히기','속담의 앞뒤 구절을 연결하며 표현을 익힙니다.','속담맞히기.html'],
+['게임·퀴즈','캐치마인드','그림을 단서로 제시어를 맞히는 게임입니다.','https://share.gemini.google/BjrlT7Azjwr7'],
+['데이터 시각화','자기평가 레이더 차트','디지털 리터러시 사전·사후 평가를 겹쳐 영역별 변화를 비교합니다.','자기평가레이더차트.html'],
+['데이터 시각화','주사위 시뮬레이션','주사위를 반복해서 던지고 눈별 발생 빈도를 비교합니다.','주사위시뮬레이션.html'],
+['생활 도구','운동 관리','운동한 내용을 기록하고 지난 운동 내역을 살펴봅니다.','운동관리.html'],
+['생활 도구','오늘의 할 일','오늘 할 일을 적고 완료한 항목을 체크합니다.','오늘의 할 일.html'],
+['생활 도구','디지털 도장','문서에 사용할 이름 도장과 서명 이미지를 만듭니다.','디지털도장.html'],
+['생활 도구','마음 글귀','지금 느끼는 감정을 선택해 마음에 어울리는 글귀를 읽습니다.','마음글귀.html'],
+['생활 도구','칼로리 분석기','음식의 열량을 살펴보고 식단을 점검합니다.','https://claude.ai/artifact/AKtEvR4ZMebbDnyt4iLWLM']
+];
+const q=document.querySelector('input'),list=document.querySelector('#list'),filters=document.querySelector('#filters');
+let group='전체';
+const norm=s=>s.toLowerCase().replace(/\s/g,'');
+const categories=[...new Set(items.map(i=>i[0]))];
+function draw(){
+ for(const b of filters.children)b.setAttribute('aria-pressed',b.textContent===group);
+ list.replaceChildren();
+ const matches=items.filter(([c,t,d])=>(group==='전체'||group===c)&&norm(c+t+d).includes(norm(q.value)));
+ for(const name of categories){
+  const records=matches.filter(row=>row[0]===name);
+  if(!records.length)continue;
+  const heading=document.createElement('h3'),badge=document.createElement('span');
+  heading.className='category';heading.textContent=name;badge.textContent=records.length+'개';heading.append(badge);list.append(heading);
+  for(const [,title,description,url] of records){
+   const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';
+   if(url.startsWith('https'))a.setAttribute('data-external','');
+   for(const [tag,text] of [['h4',title],['p',description]]){const el=document.createElement(tag);el.textContent=text;a.append(el)}
+   list.append(a);
+  }
+ }
+ document.querySelector('#count').textContent=matches.length+'개';
+ if(!matches.length)list.textContent='검색 결과가 없습니다. 다른 단어를 입력해 보세요.';
+}
+for(const name of ['전체',...categories]){const b=document.createElement('button');b.textContent=name;b.onclick=()=>{group=name;draw()};filters.append(b)}
+q.oninput=draw;draw()
+</script></html>
