@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReadFit Korea | 학생 맞춤형 수준별 독해 지원 웹앱</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-accent-soft: #eff6ff;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #dbeafe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --highlight-bg: #fef08a;
+      --highlight-border: #eab308;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.07);
+      --reading-font-size: 1.0625rem; /* 기본 17px */
+      --reading-line-height: 1.82;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select, textarea, input {
+      font-family: inherit;
+    }
+
+    /* 상단 헤더 */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .brand-title p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--bg-accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-light);
+    }
+
+    .font-size-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .font-size-group button {
+      border: none;
+      background: transparent;
+      padding: 0.3rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .font-size-group button.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 버튼 공통 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-soft {
+      background: var(--bg-accent-soft);
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: var(--primary-light);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* 메인 레이아웃 */
+    .main-container {
+      max-width: 1360px;
+      margin: 1.25rem auto 2.5rem;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 420px minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: #fff;
+    }
+
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .panel-body {
+      padding: 1.25rem;
+    }
+
+    /* 입력 패널 */
+    .sample-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .sample-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .sample-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--bg-accent-soft);
+    }
+
+    .textarea-wrap {
+      position: relative;
+      margin-bottom: 0.5rem;
+    }
+
+    textarea.source-input {
+      width: 100%;
+      min-height: 220px;
+      padding: 0.9rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      background: #fff;
+      resize: vertical;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    textarea.source-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .input-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+    }
+
+    .text-link-btn {
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .text-link-btn:hover {
+      color: #dc2626;
+    }
+
+    /* 학년 선택 그리드 */
+    .section-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.55rem;
+    }
+
+    .grade-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .grade-card {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .grade-card:hover {
+      border-color: #93c5fd;
+      background: var(--bg-subtle);
+    }
+
+    .grade-card.active {
+      border-color: var(--primary);
+      background: var(--bg-accent-soft);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+    }
+
+    .grade-card .g-title {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .grade-card.active .g-title {
+      color: var(--primary);
+    }
+
+    .grade-card .g-desc {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    .grade-guide-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.85rem;
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.1rem;
+      line-height: 1.55;
+    }
+
+    /* 옵션 체크박스 */
+    .options-list {
+      display: grid;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-item input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .convert-btn {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      font-size: 0.96rem;
+      border-radius: var(--radius-md);
+    }
+
+    /* 결과 패널 */
+    .result-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.85rem 1.25rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .view-tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .view-tab.active {
+      background: #fff;
+      color: var(--text-main);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* 결과 콘텐츠 */
+    .result-content {
+      padding: 1.4rem 1.5rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1.5rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .empty-state h3 {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .empty-state p {
+      font-size: 0.88rem;
+      max-width: 440px;
+      margin: 0 auto 1.2rem;
+    }
+
+    /* 요약 배너 */
+    .summary-banner {
+      background: linear-gradient(to right, #eff6ff, #f8fafc);
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .summary-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.3rem;
+    }
+
+    .summary-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .engine-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      margin-left: auto;
+    }
+
+    .engine-badge.ai {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+    }
+
+    .engine-badge.local {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid #fde68a;
+    }
+
+    /* 본문 비교 레이아웃 */
+    .reading-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .reading-grid.split {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .text-column {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+    }
+
+    .text-column.original-col {
+      background: var(--bg-subtle);
+    }
+
+    .column-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.7rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    .column-header h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .column-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .reading-article p {
+      font-size: var(--reading-font-size);
+      line-height: var(--reading-line-height);
+      color: var(--text-main);
+      margin-bottom: 1.05em;
+      word-break: keep-all;
+    }
+
+    .reading-article p:last-child {
+      margin-bottom: 0;
+    }
+
+    .vocab-highlight {
+      background-color: var(--highlight-bg);
+      border-bottom: 2px solid var(--highlight-border);
+      padding: 0.05em 0.2em;
+      border-radius: 3px;
+      font-weight: 600;
+      cursor: help;
+    }
+
+    .no-highlight .vocab-highlight {
+      background-color: transparent;
+      border-bottom: none;
+      padding: 0;
+      font-weight: inherit;
+      cursor: text;
+    }
+
+    /* 문단별 독해 포인트 */
+    .sub-section {
+      margin-top: 1.6rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sub-section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .points-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .point-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.95rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .point-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* 핵심 어휘 카드 */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .vocab-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    .vocab-word {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .vocab-meaning {
+      font-size: 0.87rem;
+      color: var(--text-main);
+      line-height: 1.5;
+      margin-bottom: 0.45rem;
+    }
+
+    .vocab-example {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      line-height: 1.45;
+    }
+
+    /* 독해 확인 질문 */
+    .quiz-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .quiz-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      background: #fff;
+    }
+
+    .quiz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .quiz-type {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: var(--bg-accent-soft);
+      color: var(--primary);
+    }
+
+    .quiz-question {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    .quiz-choices {
+      display: grid;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .quiz-choice-btn {
+      text-align: left;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-choice-btn:hover {
+      border-color: var(--primary);
+      background: var(--bg-accent-soft);
+    }
+
+    .quiz-choice-btn.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .quiz-choice-btn.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .quiz-answer-toggle {
+      font-size: 0.8rem;
+      padding: 0.35rem 0.7rem;
+    }
+
+    .quiz-explanation {
+      margin-top: 0.65rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--success-soft);
+      border: 1px solid #a7f3d0;
+      font-size: 0.85rem;
+      color: #065f46;
+      display: none;
+    }
+
+    .quiz-explanation.show {
+      display: block;
+    }
+
+    /* 모달 (API 설정) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 1.25rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-field input, .form-field select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+
+    .modal-footer {
+      padding: 0.9rem 1.25rem;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    /* 토스트 알림 */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 로딩 스피너 */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* 인쇄용 학습지 헤더 (화면에서는 숨김) */
+    .print-sheet-header {
+      display: none;
+    }
+
+    /* 반응형 미디어 쿼리 */
+    @media (max-width: 1024px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+      .reading-grid.split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        padding: 0.65rem 0.9rem;
+      }
+      .main-container {
+        padding: 0 0.75rem;
+        margin-top: 0.85rem;
+      }
+      .grade-grid {
+        grid-template-columns: 1fr;
+      }
+      .result-content {
+        padding: 1rem;
+      }
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    /* 인쇄 스타일 (@media print) */
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .app-header,
+      .input-panel,
+      .result-toolbar,
+      .quiz-answer-toggle,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+      .main-container {
+        display: block;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .result-panel {
+        border: none;
+        box-shadow: none;
+      }
+      .result-content {
+        padding: 0;
+      }
+      .print-sheet-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid #000;
+        padding-bottom: 0.6rem;
+        margin-bottom: 1.2rem;
+      }
+      .print-sheet-header h2 {
+        font-size: 1.25rem;
+      }
+      .print-student-info {
+        font-size: 0.9rem;
+      }
+      .summary-banner,
+      .text-column,
+      .vocab-card,
+      .quiz-card,
+      .point-item {
+        break-inside: avoid;
+        box-shadow: none;
+        border-color: #999;
+      }
+      .vocab-highlight {
+        background: transparent;
+        border-bottom: 1.5px solid #000;
+      }
+      .quiz-explanation {
+        display: none !important; /* 학습지 배포 시 정답 숨김 */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">가</div>
+        <div class="brand-title">
+          <h1>ReadFit Korea · 수준별 맞춤 독해</h1>
+          <p>초·중·고 교실을 위한 AI & 규칙 기반 읽기 자료 난이도 조정 도구</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <span class="status-pill" id="headerGradeBadge">선택 수준: 초등 3~4학년</span>
+
+        <div class="font-size-group" role="group" aria-label="본문 글자 크기 조절">
+          <button type="button" data-size="small" title="작게">가</button>
+          <button type="button" data-size="medium" class="active" title="보통">가+</button>
+          <button type="button" data-size="large" title="크게">가++</button>
+        </div>
+
+        <button type="button" class="btn btn-soft" id="quickSampleBtn">샘플 지문 불러오기</button>
+        <button type="button" class="btn" id="openApiModalBtn" title="Gemini API 설정">⚙️ AI 설정</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="main-container">
+    <!-- 좌측: 입력 및 설정 패널 -->
+    <section class="panel input-panel" aria-label="원본 지문 입력 및 학년 설정">
+      <div class="panel-header">
+        <h2 class="panel-title">1. 원문 입력 및 수준 설정</h2>
+        <span id="engineStatusTag" class="engine-badge local">로컬 엔진 대기</span>
+      </div>
+      <div class="panel-body">
+        <label class="section-label">교과·주제별 샘플 지문</label>
+        <div class="sample-bar" id="sampleBar">
+          <button type="button" class="sample-chip" data-sample="climate">환경 · 탄소 발자국</button>
+          <button type="button" class="sample-chip" data-sample="rainGauge">역사/과학 · 측우기</button>
+          <button type="button" class="sample-chip" data-sample="aiCopyright">사회/정보 · AI 저작권</button>
+          <button type="button" class="sample-chip" data-sample="literature">문학/인문 · 별과 길</button>
+        </div>
+
+        <div class="textarea-wrap">
+          <textarea
+            id="sourceText"
+            class="source-input"
+            placeholder="수업에 활용할 뉴스 기사, 교과서 설명문, 문학/비문학 지문을 붙여넣거나 상단의 샘플 지문을 선택해 주세요."
+            aria-label="원본 읽기 자료 입력"
+          ></textarea>
+        </div>
+        <div class="input-meta">
+          <span id="charCount">0자 · 0문장</span>
+          <button type="button" class="text-link-btn" id="clearInputBtn">내용 지우기</button>
+        </div>
+
+        <label class="section-label">2. 변환 대상 학년 수준</label>
+        <div class="grade-grid" id="gradeGrid" role="radiogroup" aria-label="대상 학년 선택">
+          <button type="button" class="grade-card" data-grade="elem_low">
+            <span class="g-title">초등 1~2학년</span>
+            <span class="g-desc">짧은 문장 · 쉬운 일상어</span>
+          </button>
+          <button type="button" class="grade-card active" data-grade="elem_mid">
+            <span class="g-title">초등 3~4학년</span>
+            <span class="g-desc">명확한 연결어 · 친숙한 예시</span>
+          </button>
+          <button type="button" class="grade-card" data-grade="elem_high">
+            <span class="g-title">초등 5~6학년</span>
+            <span class="g-desc">교과서 어휘 · 문맥 속 개념 풀이</span>
+          </button>
+          <button type="button" class="grade-card" data-grade="middle">
+            <span class="g-title">중학교 1~3학년</span>
+            <span class="g-desc">학술/시사 어휘 · 글의 구조화</span>
+          </button>
+          <button type="button" class="grade-card" data-grade="high" style="grid-column: span 2;">
+            <span class="g-title">고등학교 1~3학년</span>
+            <span class="g-desc">논리적 전개 · 핵심 논지 및 심화 관점 보완</span>
+          </button>
+        </div>
+
+        <div class="grade-guide-box" id="gradeGuideBox">
+          <strong>적용 기준 (초3~4):</strong> '그래서, 하지만, 왜냐하면' 같은 연결어를 분명하게 넣어 문장 관계를 드러내고, 핵심 개념은 생활 속 비유로 쉽게 풀어씁니다.
+        </div>
+
+        <label class="section-label">3. 수업 보조 자료 옵션</label>
+        <div class="options-list">
+          <label class="toggle-item">
+            <span>핵심 어휘 풀이 카드 포함 (3~5개)</span>
+            <input type="checkbox" id="optVocab" checked />
+          </label>
+          <label class="toggle-item">
+            <span>수업용 독해 확인 질문 포함 (2~3문항)</span>
+            <input type="checkbox" id="optQuiz" checked />
+          </label>
+          <label class="toggle-item">
+            <span>원문 나란히 비교 보기 기본 활성화</span>
+            <input type="checkbox" id="optCompare" />
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-primary convert-btn" id="convertBtn">
+          ✨ 선택한 학년 수준으로 변환하기
+        </button>
+      </div>
+    </section>
+
+    <!-- 우측: 변환 결과 출력 패널 -->
+    <section class="panel result-panel" aria-label="수준별 변환 결과">
+      <div class="result-toolbar">
+        <div class="view-tabs" role="tablist" aria-label="보기 방식 선택">
+          <button type="button" class="view-tab active" data-view="single" role="tab" aria-selected="true">변환본만 보기</button>
+          <button type="button" class="view-tab" data-view="split" role="tab" aria-selected="false">원문과 나란히 비교</button>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn" id="toggleHighlightBtn" disabled>🖍️ 어휘 강조: 켜짐</button>
+          <button type="button" class="btn" id="copyResultBtn" disabled>📋 전체 복사</button>
+          <button type="button" class="btn btn-soft" id="printResultBtn" disabled>🖨️ 수업용 인쇄</button>
+        </div>
+      </div>
+
+      <div class="result-content" id="resultContent">
+        <!-- 인쇄 시에만 나타나는 학습지 헤더 -->
+        <div class="print-sheet-header" id="printSheetHeader">
+          <div>
+            <h2 id="printTitle">수준별 맞춤 읽기 학습지</h2>
+            <p id="printSubTitle" style="font-size: 0.85rem; margin-top: 2px;">대상: 초등 3~4학년</p>
+          </div>
+          <div class="print-student-info">
+            학년 반: ______ &nbsp;&nbsp; 이름: ____________
+          </div>
+        </div>
+
+        <!-- 초기 안내 화면 -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-state-icon">📖</div>
+          <h3>수준별 읽기 자료가 여기에 표시됩니다</h3>
+          <p>왼쪽에서 지문을 입력하고 대상 학년을 선택한 뒤 <strong>'변환하기'</strong> 버튼을 눌러주세요. 원문 사실을 훼손하지 않고 학년 눈높이에 맞게 재구성합니다.</p>
+          <button type="button" class="btn btn-primary" id="emptySampleRunBtn">샘플 지문으로 바로 체험하기</button>
+        </div>
+
+        <!-- 실제 변환 결과 컨테이너 -->
+        <div id="outputContainer" style="display: none;">
+          <div class="summary-banner">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+              <span class="summary-label">📌 수업용 한 줄 핵심 요약</span>
+              <span id="resultEngineBadge" class="engine-badge local">규칙 기반 로컬 변환</span>
+            </div>
+            <p class="summary-text" id="summaryText"></p>
+          </div>
+
+          <div class="reading-grid" id="readingGrid">
+            <article class="text-column converted-col">
+              <div class="column-header">
+                <h4>맞춤 변환 본문</h4>
+                <span class="column-badge" id="resultGradePill">초등 3~4학년</span>
+              </div>
+              <div class="reading-article" id="convertedBody"></div>
+            </article>
+
+            <article class="text-column original-col" id="originalColumn" style="display: none;">
+              <div class="column-header">
+                <h4>원본 지문 (대조용)</h4>
+                <span class="column-badge" style="background:#e2e8f0; color:#475569;">원문</span>
+              </div>
+              <div class="reading-article" id="originalBody"></div>
+            </article>
+          </div>
+
+          <!-- 문단별 독해 포인트 -->
+          <div class="sub-section" id="pointsSection">
+            <h3 class="sub-section-title">🧭 문단별 독해 포인트</h3>
+            <div class="points-list" id="pointsList"></div>
+          </div>
+
+          <!-- 핵심 어휘 카드 -->
+          <div class="sub-section" id="vocabSection">
+            <h3 class="sub-section-title">🔤 학년 맞춤 핵심 어휘</h3>
+            <div class="vocab-grid" id="vocabGrid"></div>
+          </div>
+
+          <!-- 독해 확인 질문 -->
+          <div class="sub-section" id="quizSection">
+            <h3 class="sub-section-title">✍️ 독해 확인 질문</h3>
+            <div class="quiz-list" id="quizList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Gemini API 설정 모달 -->
+  <div class="modal-backdrop" id="apiModal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="apiModalTitle">⚙️ AI 변환 엔진 설정 (선택 사항)</h3>
+        <button type="button" class="btn" id="closeApiModalBtn" style="padding:0.25rem 0.55rem;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.55;">
+          Google Gemini API 키를 입력하면 AI가 문맥과 뉘앙스를 정밀하게 반영해 지문을 재구성합니다.<br>
+          <strong>API 키가 없거나 오프라인 상태</strong>에서도 내장된 <em>규칙 기반 로컬 변환 엔진</em>이 자동으로 작동합니다.
+        </p>
+        <div class="form-field">
+          <label for="geminiApiKey">Gemini API Key (브라우저 로컬에만 저장)</label>
+          <input type="password" id="geminiApiKey" placeholder="AIzaSy..." autocomplete="off" />
+        </div>
+        <div class="form-field">
+          <label for="geminiModel">모델 선택</label>
+          <select id="geminiModel">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (빠르고 정확한 권장 모델)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="clearApiKeyBtn">키 삭제 (로컬 모드)</button>
+        <button type="button" class="btn btn-primary" id="saveApiKeyBtn">설정 저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+       * 1. 학년 메타데이터 & 교육적 규칙 정의
+       * ========================================================= */
+      const GRADE_CONFIG = {
+        elem_low: {
+          label: "초등 1~2학년",
+          guide: "적용 기준 (초1~2): 한 문장에 하나의 생각만 담도록 짧은 문장으로 나누고, 어려운 한자어와 전문 용어는 쉬운 일상 말로 풀어서 설명합니다."
+        },
+        elem_mid: {
+          label: "초등 3~4학년",
+          guide: "적용 기준 (초3~4): '그래서, 하지만, 왜냐하면' 같은 연결어를 분명하게 넣어 문장 관계를 드러내고, 핵심 개념은 친숙한 비유나 예시로 쉽게 설명합니다."
+        },
+        elem_high: {
+          label: "초등 5~6학년",
+          guide: "적용 기준 (초5~6): 교과서 수준의 설명문·논설문 어휘를 유지하되, 추상적 개념이나 전문 용어는 문맥 속에서 자연스럽게 이해할 수 있도록 보충 설명을 넣습니다."
+        },
+        middle: {
+          label: "중학교 1~3학년",
+          guide: "적용 기준 (중1~3): 학술·시사 어휘와 복문을 자연스럽게 사용하면서, 문단별 중심 내용과 글의 구조(원인-결과, 주장-근거)가 뚜렷하게 보이도록 정리합니다."
+        },
+        high: {
+          label: "고등학교 1~3학년",
+          guide: "적용 기준 (고1~3): 원문의 논리적 전개와 분석적 어조를 보존하면서 난해한 문장 구조만 매끄럽게 정돈하고, 핵심 논지와 심화 독해 관점을 보완합니다."
+        }
+      };
+
+      /* =========================================================
+       * 2. 교과·주제별 샘플 지문 데이터
+       * ========================================================= */
+      const SAMPLES = {
+        climate: {
+          title: "탄소 발자국과 우리의 일상",
+          text: `인류가 화석 연료를 대량으로 소비하면서 대기 중 온실가스 농도가 급격히 증가하고 있으며, 이로 인한 지구 온난화는 폭염과 집중호우 같은 이상 기후를 빈번하게 초래하고 있다. 이러한 위기 속에서 개인이나 단체가 상품을 생산하고 소비하는 전 과정에서 발생하는 온실가스 배출량을 무게로 환산한 지표를 '탄소 발자국'이라고 한다.\n\n예를 들어, 우리가 마시는 플라스틱 생수병 하나가 공장에서 제조되어 매장까지 운송되고 폐기되기까지 상당한 양의 이산화탄소가 배출된다. 따라서 대중교통을 이용하거나 다회용기를 사용하는 작은 실천만으로도 탄소 발자국을 실질적으로 감축할 수 있으며, 이는 지속 가능한 미래를 여는 중요한 출발점이 된다.`
+        },
+        rainGauge: {
+          title: "조선 시대 측우기의 발명과 과학 정신",
+          text: `1441년 조선 세종 대에 발명된 측우기는 세계 최초로 표준화된 규격에 따라 강수량을 측정한 기상 관측 기구이다. 이전까지는 빗물이 땅속으로 스며든 깊이를 자로 재어 강수량을 가늠했으나, 토양의 성질과 지형에 따라 오차가 크다는 한계가 존재했다.\n\n이에 세종과 문종은 원통형의 쇠그릇에 빗물을 받아 깊이를 측정하는 방식을 고안하고, 전국 각지의 감영과 군현에 동일한 규격의 측우기를 보급하여 체계적인 기록을 남기도록 했다. 이는 농업 생산량을 예측하고 가뭄과 홍수에 대비하려는 백성 중심의 애민 정신과 실용적 과학 태도가 결합된 성과였다.`
+        },
+        aiCopyright: {
+          title: "생성형 인공지능 시대의 저작권 쟁점",
+          text: `최근 방대한 데이터를 학습해 텍스트와 이미지, 음악을 만들어 내는 생성형 인공지능(AI)이 급속도로 확산되면서 창작물의 저작권을 둘러싼 사회적 논의가 치열하다. 인공지능이 기존 예술가의 작품을 학습 데이터로 활용하는 과정에서 원작자의 권리를 침해하는지 여부가 핵심 쟁점으로 부각되고 있다.\n\n일각에서는 AI의 학습을 인간의 지식 습득과 유사한 '공정 이용'으로 보아야 기술 혁신이 저해되지 않는다고 주장한다. 반면 창작자 단체들은 동의 없는 대규모 데이터 수집과 상업적 모방은 정당한 보상을 가로막아 결국 창작 생태계를 위축시킬 것이라고 반박하며 명확한 법적 기준 마련을 촉구하고 있다.`
+        },
+        literature: {
+          title: "밤하늘의 별과 삶의 나침반",
+          text: `고대 항해사들에게 북극성은 망망대해에서 방향을 잃지 않게 해 주는 유일한 이정표였다. 현대의 도시는 화려한 인공조명으로 밤하늘을 가리고 있지만, 잠시 걸음을 멈추고 어두운 시골 하늘을 올려다보면 여전히 수억 광년 너머에서 출발한 별빛이 우리 눈동자에 닿는다.\n\n삶의 여정 역시 때로는 안개 낀 바다처럼 앞이 보이지 않을 때가 많다. 그러나 타인의 시선이나 일시적인 유행에 휩쓸리지 않고 자신만의 내면에 단단한 북극성 하나를 품고 살아간다면, 비록 돌아가는 길일지라도 결국 자신이 바라는 항구에 닿을 수 있을 것이다.`
+        }
+      };
+
+      /* =========================================================
+       * 3. 규칙 기반 어휘 사전 (로컬 변환 엔진용)
+       * ========================================================= */
+      const VOCAB_DICT = [
+        { term: "온실가스", easy: "지구를 따뜻하게 덮어 열이 빠져나가지 못하게 막는 기체", mid: "지구 대기에서 열을 가두어 온도를 높이는 이산화탄소 등의 기체", high: "적외선 복사열을 흡수해 지구 온난화를 유발하는 대기 중 기체", example: "자동차 매연을 줄이면 온실가스 배출을 막을 수 있다." },
+        { term: "지구 온난화", easy: "지구의 평균 기온이 점점 더워지는 현상", mid: "지구의 평균 기온이 꾸준히 올라가는 기후 현상", high: "인간 활동으로 온실가스가 늘어나 지구 평균 기온이 상승하는 현상", example: "지구 온난화로 북극의 빙하가 빠르게 녹고 있다." },
+        { term: "화석 연료", easy: "석탄이나 석유처럼 땅속에서 캐내는 오래된 연료", mid: "오랜 세월 땅속에 묻힌 생물이 변해 만들어진 석탄·석유·천연가스", high: "지질 시대의 생물 유해가 변성되어 생성된 비재생 에너지원", example: "화석 연료 대신 태양광 에너지를 쓰는 나라가 늘고 있다." },
+        { term: "탄소 발자국", easy: "물건을 만들고 쓸 때 나오는 나쁜 기체(이산화탄소)의 양", mid: "사람의 활동이나 상품 생산 과정에서 생기는 온실가스의 총량", high: "개인과 조직이 재화를 생산·소비할 때 직간접적으로 배출하는 온실가스 지표", example: "장바구니를 쓰면 우리의 탄소 발자국을 줄일 수 있다." },
+        { term: "이상 기후", easy: "예전과 다르게 아주 덥거나 비가 너무 많이 오는 이상한 날씨", mid: "평소의 날씨 범위를 크게 벗어나 나타나는 폭염·폭우 같은 현상", high: "기후 시스템의 변동성이 커져 극단적 기상 현상이 빈발하는 상태", example: "올해는 이상 기후 때문에 봄에도 갑자기 눈이 내렸다." },
+        { term: "지속 가능한", easy: "자연과 사람이 오래오래 함께 잘 살 수 있는", mid: "미래 세대가 쓸 자원을 해치지 않으면서 지금도 잘 이어갈 수 있는", high: "환경 보전과 경제·사회적 발전이 균형을 이루며 장기적으로 유지되는", example: "재활용은 지속 가능한 지구를 만드는 첫걸음이다." },
+        { term: "강수량", easy: "일정한 곳에 내린 비나 눈의 양", mid: "특정 지역에 일정 기간 동안 내린 비와 눈의 총량", high: "대기에서 지표면으로 떨어진 물의 양을 높이(mm)로 측정한 값", example: "장마철에는 평소보다 강수량이 크게 늘어난다." },
+        { term: "측우기", easy: "조선 시대에 빗물이 얼마나 내렸는지 재기 위해 만든 그릇", mid: "조선 세종 때 빗물의 깊이를 정확히 재기 위해 만든 세계 최초의 기구", high: "표준화된 원통형 용기로 강수량을 정량 측정한 조선의 과학 기구", example: "농부들은 측우기의 기록을 보고 농사 계획을 세웠다." },
+        { term: "애민 정신", easy: "임금이 백성을 아끼고 사랑하는 마음", mid: "나라를 다스리는 사람이 백성의 어려움을 살피고 사랑하는 정신", high: "위정자가 민생의 안정을 최우선 가치로 삼고 백성을 사랑하는 정치 이념", example: "훈민정음 창제에는 세종의 깊은 애민 정신이 담겨 있다." },
+        { term: "생성형 인공지능", easy: "글이나 그림, 음악을 스스로 새로 만들어 내는 똑똑한 컴퓨터 프로그램", mid: "많은 자료를 배워 사람처럼 새로운 글·그림·영상을 만드는 인공지능", high: "대규모 데이터 학습을 통해 독창적인 텍스트·이미지 콘텐츠를 생성하는 AI", example: "생성형 인공지능에게 동화를 써 달라고 부탁할 수 있다." },
+        { term: "저작권", easy: "글이나 그림을 만든 사람이 자신의 작품에 대해 가지는 주인의 권리", mid: "창작자가 자기가 만든 작품을 보호받고 허락 없이 쓰지 못하게 하는 권리", high: "문학·예술·학술 창작물에 대해 저작자가 가지는 배타적 법적 권리", example: "친구가 그린 그림을 함부로 올리면 저작권 침해가 될 수 있다." },
+        { term: "공정 이용", easy: "공부나 뉴스 같은 좋은 목적일 때 허락을 받지 않아도 작품을 조금 쓸 수 있는 규칙", mid: "교육·비평·연구 등 공익적 목적에 한해 저작물을 허용 범위 안에서 쓰는 것", high: "저작권자의 이익을 부당하게 해치지 않는 범위에서 저작물 이용을 허용하는 법리", example: "수업 시간에 교과서 자료를 인용하는 것은 공정 이용에 해당한다." },
+        { term: "모방", easy: "남의 모습이나 작품을 그대로 따라 하는 것", mid: "다른 사람의 행동이나 작품을 본떠서 비슷하게 만드는 것", high: "기존의 양식이나 창작물을 본받아 재현하거나 추종하는 행위", example: "초보 화가는 명화를 모방하며 그림 실력을 키우기도 한다." },
+        { term: "위축", easy: "기운이 빠져 작아지거나 줄어듦", mid: "자신감을 잃거나 활발했던 활동이 크게 줄어드는 상태", high: "외부 제약이나 불안 요인으로 인해 규모나 활동력이 축소되는 현상", example: "추운 겨울에는 식물의 성장이 위축된다." },
+        { term: "이정표", easy: "길을 잃지 않도록 방향을 알려 주는 표시판", mid: "길의 방향과 거리를 알려 주는 표지나 인생의 기준이 되는 목표", high: "행로나 사상의 전개 과정에서 방향성을 제시하는 기준점", example: "등산로 입구에 세워진 이정표를 보고 정상까지 갈 수 있었다." },
+        { term: "망망대해", easy: "끝이 보이지 않을 만큼 아주 크고 넓은 바다", mid: "사방이 탁 트여 끝이 가물가물할 정도로 넓고 아득한 바다", high: "시야에 육지가 전혀 보이지 않는 광활한 해양 공간", example: "작은 배 한 척이 망망대해를 향해 천천히 나아갔다." },
+        { term: "광년", easy: "빛이 1년 동안 쉬지 않고 날아간 아주 먼 거리", mid: "우주의 별들 사이 거리를 잴 때 쓰는 단위로, 빛이 1년간 이동한 거리", high: "진공 상태에서 빛이 1율리우스년(약 9조 4,600억 km) 동안 진행하는 천문 거리 단위", example: "지구에서 가장 가까운 별도 몇 광년이나 떨어져 있다." },
+        { term: "감축", easy: "양이 많아지지 않게 덜어 내고 줄임", mid: "기존의 수치나 규모를 계획적으로 줄이는 것", high: "배출량·예산·인원 따위를 목표치에 맞추어 삭감·축소함", example: "우리 반은 일회용품 감축 목표를 세웠다." },
+        { term: "표준화", easy: "모두가 똑같은 크기와 규칙을 쓰도록 정함", mid: "여러 곳에서 쓰는 물건이나 방법의 기준을 하나로 통일함", high: "호환성과 객관성을 확보하기 위해 규격·절차 등을 통일된 기준으로 정립함", example: "스마트폰 충전 단자가 표준화되어 편리해졌다." },
+        { term: "한계", easy: "더 이상 넘어가기 어려운 끝이나 부족한 점", mid: "능력이 닿을 수 있는 마지막 범위나 미흡한 점", high: "특정 체계나 조건이 허용하는 최대 범위 또는 구조적 제약점", example: "혼자 힘으로는 한계가 있어 친구들과 힘을 모았다." },
+        { term: "고안", easy: "새로운 방법이나 물건을 머리로 생각해 냄", mid: "어떤 문제를 해결하기 위해 새로운 아이디어나 장치를 생각해 냄", high: "특정 목적 달성을 위해 새로운 구조·방식을 창의적으로 설계·도출함", example: "학생들은 물 절약 장치를 직접 고안해 냈다." },
+        { term: "대량", easy: "아주 많은 양", mid: "한꺼번에 매우 많은 분량", high: "규모나 수량이 통상 수준을 크게 상회하는 다량", example: "공장에서 빵을 대량으로 만들어 낸다." },
+        { term: "빈번하게", easy: "아주 자주", mid: "짧은 시간 사이에 여러 차례 자주", high: "발생 빈도가 매우 높고 반복적으로", example: "장마철에는 비가 빈번하게 내린다." },
+        { term: "초래하고", easy: "어떤 일이 생기게 하고", mid: "결과를 불러일으키고", high: "특정 원인이 되어 부정적·중대한 결과를 야기하고", example: "무단 횡단은 큰 사고를 초래할 수 있다." }
+      ];
+
+      /* =========================================================
+       * 4. 상태 관리 (State)
+       * ========================================================= */
+      const state = {
+        selectedGrade: "elem_mid",
+        viewMode: "single", // single | split
+        highlightEnabled: true,
+        fontSize: "medium", // small | medium | large
+        apiKey: localStorage.getItem("readfit_gemini_key") || "",
+        model: localStorage.getItem("readfit_gemini_model") || "gemini-2.5-flash",
+        lastResult: null,
+        lastOriginal: ""
+      };
+
+      /* =========================================================
+       * 5. DOM 요소 참조
+       * ========================================================= */
+      const el = {
+        sourceText: document.getElementById("sourceText"),
+        charCount: document.getElementById("charCount"),
+        clearInputBtn: document.getElementById("clearInputBtn"),
+        gradeGrid: document.getElementById("gradeGrid"),
+        gradeGuideBox: document.getElementById("gradeGuideBox"),
+        headerGradeBadge: document.getElementById("headerGradeBadge"),
+        convertBtn: document.getElementById("convertBtn"),
+        sampleBar: document.getElementById("sampleBar"),
+        quickSampleBtn: document.getElementById("quickSampleBtn"),
+        emptySampleRunBtn: document.getElementById("emptySampleRunBtn"),
+        optVocab: document.getElementById("optVocab"),
+        optQuiz: document.getElementById("optQuiz"),
+        optCompare: document.getElementById("optCompare"),
+        emptyState: document.getElementById("emptyState"),
+        outputContainer: document.getElementById("outputContainer"),
+        summaryText: document.getElementById("summaryText"),
+        resultEngineBadge: document.getElementById("resultEngineBadge"),
+        engineStatusTag: document.getElementById("engineStatusTag"),
+        readingGrid: document.getElementById("readingGrid"),
+        convertedBody: document.getElementById("convertedBody"),
+        originalBody: document.getElementById("originalBody"),
+        originalColumn: document.getElementById("originalColumn"),
+        resultGradePill: document.getElementById("resultGradePill"),
+        pointsSection: document.getElementById("pointsSection"),
+        pointsList: document.getElementById("pointsList"),
+        vocabSection: document.getElementById("vocabSection"),
+        vocabGrid: document.getElementById("vocabGrid"),
+        quizSection: document.getElementById("quizSection"),
+        quizList: document.getElementById("quizList"),
+        toggleHighlightBtn: document.getElementById("toggleHighlightBtn"),
+        copyResultBtn: document.getElementById("copyResultBtn"),
+        printResultBtn: document.getElementById("printResultBtn"),
+        printTitle: document.getElementById("printTitle"),
+        printSubTitle: document.getElementById("printSubTitle"),
+        apiModal: document.getElementById("apiModal"),
+        openApiModalBtn: document.getElementById("openApiModalBtn"),
+        closeApiModalBtn: document.getElementById("closeApiModalBtn"),
+        geminiApiKey: document.getElementById("geminiApiKey"),
+        geminiModel: document.getElementById("geminiModel"),
+        saveApiKeyBtn: document.getElementById("saveApiKeyBtn"),
+        clearApiKeyBtn: document.getElementById("clearApiKeyBtn"),
+        toast: document.getElementById("toast")
+      };
+
+      /* =========================================================
+       * 6. 유틸리티 함수
+       * ========================================================= */
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          el.toast.classList.remove("show");
+        }, 2500);
+      }
+
+      function updateEngineBadge() {
+        if (state.apiKey.trim()) {
+          el.engineStatusTag.className = "engine-badge ai";
+          el.engineStatusTag.textContent = "Gemini AI 연동됨";
+        } else {
+          el.engineStatusTag.className = "engine-badge local";
+          el.engineStatusTag.textContent = "로컬 규칙 엔진 모드";
+        }
+      }
+
+      function updateCharCount() {
+        const text = el.sourceText.value.trim();
+        const chars = text.length;
+        const sentences = text ? text.split(/[.!?]\s+|\n+/).filter(Boolean).length : 0;
+        el.charCount.textContent = `${chars.toLocaleString()}자 · 약 ${sentences}문장`;
+      }
+
+      function setGrade(gradeKey) {
+        state.selectedGrade = gradeKey;
+        const cfg = GRADE_CONFIG[gradeKey];
+        document.querySelectorAll(".grade-card").forEach(card => {
+          card.classList.toggle("active", card.dataset.grade === gradeKey);
+        });
+        el.headerGradeBadge.textContent = `선택 수준: ${cfg.label}`;
+        el.gradeGuideBox.innerHTML = cfg.guide.replace(/^([^:]+:)/, "<strong>$1</strong>");
+      }
+
+      function setViewMode(mode) {
+        state.viewMode = mode;
+        document.querySelectorAll(".view-tab").forEach(tab => {
+          const isActive = tab.dataset.view === mode;
+          tab.classList.toggle("active", isActive);
+          tab.setAttribute("aria-selected", String(isActive));
+        });
+        if (mode === "split") {
+          el.readingGrid.classList.add("split");
+          el.originalColumn.style.display = "block";
+        } else {
+          el.readingGrid.classList.remove("split");
+          el.originalColumn.style.display = "none";
+        }
+      }
+
+      function setFontSize(size) {
+        state.fontSize = size;
+        const root = document.documentElement;
+        if (size === "small") {
+          root.style.setProperty("--reading-font-size", "0.95rem");
+          root.style.setProperty("--reading-line-height", "1.75");
+        } else if (size === "large") {
+          root.style.setProperty("--reading-font-size", "1.22rem");
+          root.style.setProperty("--reading-line-height", "1.9");
+        } else {
+          root.style.setProperty("--reading-font-size", "1.0625rem");
+          root.style.setProperty("--reading-line-height", "1.82");
+        }
+        document.querySelectorAll(".font-size-group button").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.size === size);
+        });
+      }
+
+      /* =========================================================
+       * 7. 규칙 기반 로컬 변환 엔진 (API 없을 때의 폴백 엔진)
+       * ========================================================= */
+      function runLocalConversion(sourceText, gradeKey) {
+        const rawParagraphs = sourceText
+          .split(/\n+/)
+          .map(p => p.trim())
+          .filter(Boolean);
+
+        // 1) 문단 내 문장 분리 및 학년별 문체·어휘 변환
+        const transformedParagraphs = rawParagraphs.map((para, pIdx) => {
+          // 문장 단위 분리
+          let sentences = para
+            .split(/(?<=[.!?])\s+/)
+            .map(s => s.trim())
+            .filter(Boolean);
+
+          const convertedSentences = [];
+
+          sentences.forEach((sentence, sIdx) => {
+            let s = sentence;
+
+            if (gradeKey === "elem_low") {
+              // 초1~2: 복문 절단 + 쉬운 어휘 치환 + 구어체/부드러운 설명체
+              s = simplifyVocabularyForKids(s, "low");
+              // 연결어미 분리 (예: ~으며, ~면서, ~으나 -> 끊어 읽기)
+              s = s
+                .replace(/([가-힣]+)(으)?며,\s*/g, "$1요. 그리고 ")
+                .replace(/([가-힣]+)지만,\s*/g, "$1요. 하지만 ")
+                .replace(/([가-힣]+)으나,\s*/g, "$1요. 하지만 ")
+                .replace(/따라서\s*/g, "그래서 ")
+                .replace(/이로 인한\s*/g, "이 때문에 생긴 ")
+                .replace(/반면\s*/g, "반대로 ")
+                .replace(/일각에서는\s*/g, "어떤 사람들은 ")
+                .replace(/촉구하고 있다\./g, "꼭 정해 달라고 말해요.")
+                .replace(/존재했다\./g, "있었어요.")
+                .replace(/고안하고,\s*/g, "생각해 냈어요. 그리고 ")
+                .replace(/초래하고 있다\./g, "일어나게 만들어요.")
+                .replace(/([가-힣]+)된다\./g, "$1돼요.")
+                .replace(/([가-힣]+)한다\./g, "$1해요.")
+                .replace(/([가-힣]+)이다\./g, "$1이에요.")
+                .replace(/([가-힣]+)었다\./g, "$1었어요.")
+                .replace(/([가-힣]+)았다\./g, "$1았어요.");
+
+              // 마지막 마침표 정리
+              if (!/[.!?]$/.test(s)) s += ".";
+              convertedSentences.push(s);
+            } else if (gradeKey === "elem_mid") {
+              // 초3~4: 명확한 연결어 + 쉬운 풀이 병기
+              s = simplifyVocabularyForKids(s, "mid");
+              s = s
+                .replace(/따라서\s*/g, "그래서 ")
+                .replace(/이로 인한\s*/g, "이런 일 때문에 ")
+                .replace(/일각에서는\s*/g, "한쪽에서는 ")
+                .replace(/반면\s*/g, "하지만 반대로 ")
+                .replace(/초래하고 있다\./g, "일어나게 하고 있습니다.")
+                .replace(/([가-힣]+)한다\./g, "$1합니다.")
+                .replace(/([가-힣]+)된다\./g, "$1됩니다.")
+                .replace(/([가-힣]+)이다\./g, "$1입니다.")
+                .replace(/([가-힣]+)었다\./g, "$1었습니다.")
+                .replace(/([가-힣]+)았다\./g, "$1았습니다.")
+                .replace(/([가-힣]+)다\./g, (m, p1) => {
+                  if (p1.endsWith("습니") || p1.endsWith("합니") || p1.endsWith("됩니")) return m;
+                  return p1 + "습니다.";
+                });
+
+              if (pIdx > 0 && sIdx === 0 && !/^(그래서|하지만|예를|또한|이에)/.test(s)) {
+                s = "또한, " + s;
+              }
+              convertedSentences.push(s);
+            } else if (gradeKey === "elem_high") {
+              // 초5~6: 교과서 어휘 유지 + 핵심 용어 괄호 풀이
+              s = annotateDifficultTerms(s);
+              s = s
+                .replace(/초래하고 있다\./g, "일으키고 있다.")
+                .replace(/저해되지/g, "방해받지");
+              convertedSentences.push(s);
+            } else if (gradeKey === "middle") {
+              // 중1~3: 글의 구조가 보이도록 문단 표지 추가
+              if (pIdx === 0 && sIdx === 0) {
+                s = "[핵심 화제] " + s;
+              } else if (pIdx > 0 && sIdx === 0 && !/^(따라서|반면|이에|그러나)/.test(s)) {
+                s = "[전개 및 사례] " + s;
+              }
+              convertedSentences.push(s);
+            } else {
+              // 고1~3: 원문 논리 보존 + 문장 구조 정돈
+              convertedSentences.push(s);
+            }
+          });
+
+          return convertedSentences.join(" ");
+        });
+
+        // 고1~3 심화 독해 관점 보완 문단 추가 (원문 사실 변경 없이 독해 프레임 제시)
+        if (gradeKey === "high") {
+          transformedParagraphs.push(
+            "💡 [심화 독해 관점] 이 글을 읽을 때는 제시된 현상이나 사례의 인과 관계를 파악하고, 글쓴이가 강조하는 핵심 가치와 사회적·윤리적 함의를 비판적으로 검토해 보는 것이 중요합니다."
+          );
+        }
+
+        // 2) 본문에 등장한 핵심 어휘 추출 (사전 매칭 + 빈출 명사 폴백)
+        const matchedVocabs = extractVocabs(sourceText, gradeKey);
+
+        // 3) 한 줄 핵심 요약 생성
+        const summary = buildLocalSummary(rawParagraphs, gradeKey);
+
+        // 4) 문단별 독해 포인트 생성
+        const points = rawParagraphs.map((para, idx) => {
+          const firstSent = para.split(/(?<=[.!?])\s+/)[0] || para;
+          const trimmed = firstSent.length > 72 ? firstSent.slice(0, 70) + "..." : firstSent;
+          if (gradeKey === "elem_low") {
+            return `${idx + 1}번째 문단에서는 '${trimmed}'에 대해 쉽게 이야기하고 있어요.`;
+          }
+          if (gradeKey === "elem_mid") {
+            return `${idx + 1}문단 핵심: ${trimmed}`;
+          }
+          return `${idx + 1}문단 요지: ${trimmed}`;
+        });
+
+        // 5) 독해 확인 질문 생성 (선택형 2 + 서술형 1)
+        const quizzes = buildLocalQuizzes(rawParagraphs, matchedVocabs, gradeKey);
+
+        return {
+          engine: "local",
+          summary,
+          paragraphs: transformedParagraphs,
+          points,
+          vocabs: matchedVocabs,
+          quizzes
+        };
+      }
+
+      function simplifyVocabularyForKids(text, level) {
+        let out = text;
+        const simpleMap = {
+          "대량으로": "아주 많이",
+          "급격히": "아주 빠르게",
+          "빈번하게": "아주 자주",
+          "환산한 지표": "계산해 본 숫자",
+          "상당한 양의": "아주 많은",
+          "대중교통": "버스나 지하철",
+          "다회용기": "여러 번 씻어 쓰는 그릇",
+          "실질적으로 감축할": "진짜로 줄일",
+          "표준화된 규격": "모두 똑같이 정한 크기",
+          "가늠했으나": "짐작해 보았지만",
+          "토양의 성질": "흙의 모습과 상태",
+          "오차가 크다는 한계가": "정확하지 않다는 아쉬운 점이",
+          "보급하여": "나누어 주어서",
+          "방대한 데이터를": "엄청나게 많은 자료를",
+          "급속도로 확산되면서": "빠르게 널리 퍼지면서",
+          "치열하다": "아주 뜨겁게 이어지고 있다",
+          "핵심 쟁점으로 부각되고 있다": "가장 중요한 문제로 떠오르고 있다",
+          "저해되지": "방해받지",
+          "위축시킬": "줄어들게 할",
+          "촉구하고": "빨리 만들어 달라고 요구하고",
+          "고대 항해사": "옛날에 배를 몰던 사람들",
+          "망망대해": "끝없이 넓은 바다",
+          "이정표": "길을 알려 주는 표시",
+          "일시적인": "잠깐 지나가는"
+        };
+
+        for (const [hard, easy] of Object.entries(simpleMap)) {
+          if (out.includes(hard)) {
+            out = out.split(hard).join(easy);
+          }
+        }
+
+        if (level === "low") {
+          // 초1~2는 핵심 용어도 본문 안에서 한 번 더 풀어줌
+          VOCAB_DICT.forEach(item => {
+            if (out.includes(item.term) && item.term.length >= 3) {
+              out = out.replace(item.term, `${item.term}(${item.easy})`);
+            }
+          });
+        }
+        return out;
+      }
+
+      function annotateDifficultTerms(text) {
+        let out = text;
+        let count = 0;
+        for (const item of VOCAB_DICT) {
+          if (count >= 3) break;
+          if (out.includes(item.term) && !out.includes(`${item.term}(`)) {
+            out = out.replace(item.term, `${item.term}(${item.mid})`);
+            count++;
+          }
+        }
+        return out;
+      }
+
+      function extractVocabs(text, gradeKey) {
+        const found = [];
+        for (const item of VOCAB_DICT) {
+          if (text.includes(item.term)) {
+            const meaning =
+              gradeKey === "elem_low" || gradeKey === "elem_mid"
+                ? item.easy
+                : gradeKey === "elem_high" || gradeKey === "middle"
+                ? item.mid
+                : item.high;
+            found.push({
+              word: item.term,
+              meaning,
+              example: item.example
+            });
+          }
+          if (found.length >= 5) break;
+        }
+
+        // 사전 매칭이 3개 미만일 경우 본문에서 명사형 핵심어 자동 추출
+        if (found.length < 3) {
+          const words = text
+            .replace(/[^가-힣\s]/g, " ")
+            .split(/\s+/)
+            .filter(w => w.length >= 2 && w.length <= 6);
+          const freq = {};
+          const stopWords = new Set(["그리고", "하지만", "따라서", "그러나", "이러한", "우리가", "있는", "없는", "대한", "통해", "위해", "같은", "때문에"]);
+          words.forEach(w => {
+            if (!stopWords.has(w)) {
+              freq[w] = (freq[w] || 0) + 1;
+            }
+          });
+          const sorted = Object.entries(freq)
+            .sort((a, b) => b[1] - a[1])
+            .map(entry => entry[0]);
+
+          for (const w of sorted) {
+            if (found.some(f => f.word === w)) continue;
+            found.push({
+              word: w,
+              meaning: `본문에서 중요한 역할을 하는 핵심 개념어 ('${w}')`,
+              example: `글의 중심 내용을 이해할 때 '${w}'의 쓰임에 주목해 보세요.`
+            });
+            if (found.length >= 4) break;
+          }
+        }
+        return found;
+      }
+
+      function buildLocalSummary(paragraphs, gradeKey) {
+        const first = (paragraphs[0] || "").split(/(?<=[.!?])\s+/)[0] || "";
+        const last = (paragraphs[paragraphs.length - 1] || "").split(/(?<=[.!?])\s+/).slice(-1)[0] || "";
+        const cleanFirst = first.slice(0, 65) + (first.length > 65 ? "..." : "");
+        const cleanLast = last.slice(0, 65) + (last.length > 65 ? "..." : "");
+
+        if (gradeKey === "elem_low") {
+          return `이 글은 '${cleanFirst}'에 대해 쉽고 재미있게 알려 주는 글이에요.`;
+        }
+        if (gradeKey === "elem_mid" || gradeKey === "elem_high") {
+          return `${cleanFirst} 이를 바탕으로 ${cleanLast}`;
+        }
+        return `[핵심 요지] ${cleanFirst} → 결론적으로 ${cleanLast}`;
+      }
+
+      function buildLocalQuizzes(paragraphs, vocabs, gradeKey) {
+        const quizzes = [];
+        const mainVocab = vocabs[0] || { word: "핵심 내용", meaning: "글에서 가장 중요한 생각" };
+        const secondVocab = vocabs[1] || { word: "근거", meaning: "주장을 뒷받침하는 까닭" };
+
+        // 문항 1: 어휘/개념 이해 (선택형)
+        quizzes.push({
+          type: "선택형 · 어휘 이해",
+          question:
+            gradeKey === "elem_low"
+              ? `이 글에 나온 '${mainVocab.word}'의 뜻으로 알맞은 것은 무엇인가요?`
+              : `본문의 문맥상 '${mainVocab.word}'의 의미로 가장 적절한 것은 무엇인가요?`,
+          choices: [
+            mainVocab.meaning,
+            "글의 내용과 전혀 관계없는 단순한 숫자를 뜻한다.",
+            "아무런 이유 없이 갑자기 사라지는 현상을 말한다.",
+            "시간이 지나도 절대 변하지 않는 옛날 규칙만 뜻한다."
+          ],
+          answerIndex: 0,
+          explanation: `'${mainVocab.word}'은(는) 본문에서 "${mainVocab.meaning}"이라는 뜻으로 쓰였습니다.`
+        });
+
+        // 문항 2: 중심 내용 파악 (선택형)
+        const firstSent = (paragraphs[0] || "").split(/(?<=[.!?])\s+/)[0] || "글의 주제";
+        const shortFact = firstSent.length > 48 ? firstSent.slice(0, 48) + "..." : firstSent;
+        quizzes.push({
+          type: "선택형 · 내용 확인",
+          question:
+            gradeKey === "elem_low"
+              ? "이 글을 읽고 알 수 있는 내용으로 맞는 것은 무엇인가요?"
+              : "윗글의 내용과 일치하는 설명으로 가장 알맞은 것은 무엇인가요?",
+          choices: [
+            "글의 내용과는 반대로 아무런 해결 방법도 없다고 말하고 있다.",
+            `${shortFact}에 대한 설명과 근거를 제시하고 있다.`,
+            `본문에서는 '${secondVocab.word}'을(를) 전혀 중요하지 않게 다루고 있다.`,
+            "모든 사람이 똑같은 생각만 해야 한다고 강요하고 있다."
+          ],
+          answerIndex: 1,
+          explanation: `본문 첫 부분부터 '${shortFact}'와 관련된 핵심 내용을 근거와 함께 설명하고 있습니다.`
+        });
+
+        // 문항 3: 서술형/사고 확장
+        quizzes.push({
+          type: "서술형 · 생각 넓히기",
+          question:
+            gradeKey === "elem_low" || gradeKey === "elem_mid"
+              ? `이 글을 읽고 새롭게 알게 된 점이나 내가 실천할 수 있는 일을 한 문장으로 적어 보세요.`
+              : `이 글에서 다룬 핵심 주제와 관련하여, 우리 사회나 일상생활에서 실천할 수 있는 구체적인 방안을 자신의 생각과 함께 서술해 보세요.`,
+          choices: [],
+          answerIndex: -1,
+          explanation: `예시 답안: 본문에서 다룬 '${mainVocab.word}'의 의미를 바탕으로, 일상 속 작은 실천이나 올바른 기준의 중요성을 연결해 적으면 훌륭한 답안이 됩니다.`
+        });
+
+        return quizzes;
+      }
+
+      /* =========================================================
+       * 8. Gemini API 연동 함수 (키가 있을 때 호출)
+       * ========================================================= */
+      async function runGeminiConversion(sourceText, gradeKey) {
+        const gradeLabel = GRADE_CONFIG[gradeKey].label;
+        const gradeRule = GRADE_CONFIG[gradeKey].guide;
+
+        const systemPrompt = `당신은 한국 초·중·고 국어 및 교과 독해 전문 교사입니다.
+사용자가 제공한 원문을 지정된 학년(${gradeLabel})의 어휘 수준, 문장 길이, 배경지식에 맞게 재구성하세요.
+
+[필수 교육 원칙]
+1. 사실 왜곡 금지: 원문의 핵심 사실, 인과관계, 주장, 수치, 고유명사를 임의로 바꾸거나 지어내지 마세요.
+2. ${gradeRule}
+3. 반드시 아래 JSON 스키마로만 응답하세요.`;
+
+        const userPrompt = `대상 학년: ${gradeLabel}
+원본 텍스트:
+"""
+${sourceText}
+"""
+
+다음 JSON 구조로 응답하세요:
+{
+  "summary": "수업용 한 줄 핵심 요약 (한국어)",
+  "paragraphs": ["변환된 문단1", "변환된 문단2"],
+  "points": ["1문단 독해 포인트", "2문단 독해 포인트"],
+  "vocabs": [
+    {"word": "핵심어휘1", "meaning": "학년에 맞춘 쉬운 뜻풀이", "example": "짧은 예문"}
+  ],
+  "quizzes": [
+    {
+      "type": "선택형",
+      "question": "질문 내용",
+      "choices": ["보기1", "보기2", "보기3", "보기4"],
+      "answerIndex": 0,
+      "explanation": "정답 및 해설"
+    },
+    {
+      "type": "서술형",
+      "question": "서술형 질문",
+      "choices": [],
+      "answerIndex": -1,
+      "explanation": "예시 답안 및 채점 포인트"
+    }
+  ]
+}`;
+
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(state.model)}:generateContent?key=${encodeURIComponent(state.apiKey.trim())}`;
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ parts: [{ text: userPrompt }] }],
+            generationConfig: {
+              temperature: 0.3,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error(`API 오류 (${res.status})`);
+        }
+
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!rawText) throw new Error("빈 응답");
+
+        const parsed = JSON.parse(rawText);
+        if (!Array.isArray(parsed.paragraphs) || parsed.paragraphs.length === 0) {
+          throw new Error("형식 오류");
+        }
+
+        return {
+          engine: "ai",
+          summary: parsed.summary || "",
+          paragraphs: parsed.paragraphs,
+          points: Array.isArray(parsed.points) ? parsed.points : [],
+          vocabs: Array.isArray(parsed.vocabs) ? parsed.vocabs : [],
+          quizzes: Array.isArray(parsed.quizzes) ? parsed.quizzes : []
+        };
+      }
+
+      /* =========================================================
+       * 9. 결과 렌더링 함수
+       * ========================================================= */
+      function highlightTermsInHTML(safeText, vocabs) {
+        if (!vocabs || vocabs.length === 0) return safeText;
+        let result = safeText;
+        // 긴 단어부터 매칭하여 중첩 방지
+        const sorted = [...vocabs].sort((a, b) => b.word.length - a.word.length);
+        sorted.forEach(v => {
+          const safeWord = escapeHTML(v.word);
+          if (!safeWord) return;
+          const escapedRegex = safeWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const regex = new RegExp(`(${escapedRegex})(?![^<]*>)`, "g");
+          const titleAttr = escapeHTML(`${v.word}: ${v.meaning}`);
+          result = result.replace(
+            regex,
+            `<span class="vocab-highlight" title="${titleAttr}">$1</span>`
+          );
+        });
+        return result;
+      }
+
+      function renderResult(result, originalText) {
+        state.lastResult = result;
+        state.lastOriginal = originalText;
+
+        el.emptyState.style.display = "none";
+        el.outputContainer.style.display = "block";
+
+        const gradeLabel = GRADE_CONFIG[state.selectedGrade].label;
+        el.resultGradePill.textContent = gradeLabel;
+        el.printSubTitle.textContent = `적용 수준: ${gradeLabel}`;
+        el.summaryText.textContent = result.summary;
+
+        if (result.engine === "ai") {
+          el.resultEngineBadge.className = "engine-badge ai";
+          el.resultEngineBadge.textContent = `Gemini AI (${state.model})`;
+        } else {
+          el.resultEngineBadge.className = "engine-badge local";
+          el.resultEngineBadge.textContent = "내장 로컬 규칙 엔진";
+        }
+
+        // 변환 본문 렌더링 (XSS 방지 후 하이라이트 적용)
+        el.convertedBody.innerHTML = result.paragraphs
+          .map(p => {
+            const safe = escapeHTML(p);
+            const highlighted = highlightTermsInHTML(safe, result.vocabs);
+            return `<p>${highlighted}</p>`;
+          })
+          .join("");
+
+        el.convertedBody.classList.toggle("no-highlight", !state.highlightEnabled);
+
+        // 원문 렌더링
+        const origParas = originalText.split(/\n+/).map(p => p.trim()).filter(Boolean);
+        el.originalBody.innerHTML = origParas.map(p => `<p>${escapeHTML(p)}</p>`).join("");
+
+        // 문단별 독해 포인트
+        if (result.points && result.points.length > 0) {
+          el.pointsSection.style.display = "block";
+          el.pointsList.innerHTML = result.points
+            .map(
+              (pt, idx) => `
+            <div class="point-item">
+              <span class="point-num">${idx + 1}</span>
+              <span>${escapeHTML(pt)}</span>
+            </div>`
+            )
+            .join("");
+        } else {
+          el.pointsSection.style.display = "none";
+        }
+
+        // 핵심 어휘 카드
+        if (el.optVocab.checked && result.vocabs && result.vocabs.length > 0) {
+          el.vocabSection.style.display = "block";
+          el.vocabGrid.innerHTML = result.vocabs
+            .map(
+              v => `
+            <div class="vocab-card">
+              <div class="vocab-word">📌 ${escapeHTML(v.word)}</div>
+              <p class="vocab-meaning">${escapeHTML(v.meaning)}</p>
+              <div class="vocab-example"><strong>예문:</strong> ${escapeHTML(v.example)}</div>
+            </div>`
+            )
+            .join("");
+        } else {
+          el.vocabSection.style.display = "none";
+        }
+
+        // 독해 확인 질문
+        if (el.optQuiz.checked && result.quizzes && result.quizzes.length > 0) {
+          el.quizSection.style.display = "block";
+          el.quizList.innerHTML = result.quizzes
+            .map((q, qIdx) => {
+              const hasChoices = Array.isArray(q.choices) && q.choices.length > 0;
+              const choicesHTML = hasChoices
+                ? `<div class="quiz-choices">
+                    ${q.choices
+                      .map(
+                        (c, cIdx) =>
+                          `<button type="button" class="quiz-choice-btn" data-qidx="${qIdx}" data-cidx="${cIdx}" data-ans="${q.answerIndex}">${cIdx + 1}) ${escapeHTML(c)}</button>`
+                      )
+                      .join("")}
+                   </div>`
+                : "";
+
+              return `
+                <div class="quiz-card">
+                  <div class="quiz-header">
+                    <span class="quiz-type">${escapeHTML(q.type || (hasChoices ? "선택형" : "서술형"))}</span>
+                  </div>
+                  <p class="quiz-question">Q${qIdx + 1}. ${escapeHTML(q.question)}</p>
+                  ${choicesHTML}
+                  <button type="button" class="btn quiz-answer-toggle" data-target="exp-${qIdx}">정답 · 해설 보기</button>
+                  <div class="quiz-explanation" id="exp-${qIdx}">
+                    <strong>💡 해설 / 예시 답안:</strong> ${escapeHTML(q.explanation)}
+                  </div>
+                </div>`;
+            })
+            .join("");
+        } else {
+          el.quizSection.style.display = "none";
+        }
+
+        // 보기 옵션 동기화
+        if (el.optCompare.checked) {
+          setViewMode("split");
+        } else {
+          setViewMode(state.viewMode);
+        }
+
+        // 툴바 버튼 활성화
+        el.toggleHighlightBtn.disabled = false;
+        el.copyResultBtn.disabled = false;
+        el.printResultBtn.disabled = false;
+      }
+
+      /* =========================================================
+       * 10. 실행 컨트롤러 & 이벤트 바인딩
+       * ========================================================= */
+      async function handleConvert() {
+        const text = el.sourceText.value.trim();
+        if (!text) {
+          showToast("변환할 원본 텍스트를 먼저 입력해 주세요.");
+          el.sourceText.focus();
+          return;
+        }
+
+        el.convertBtn.disabled = true;
+        const originalBtnHTML = el.convertBtn.innerHTML;
+        el.convertBtn.innerHTML = `<span class="spinner"></span> 수준에 맞게 변환하는 중...`;
+
+        try {
+          let result;
+          if (state.apiKey.trim()) {
+            try {
+              result = await runGeminiConversion(text, state.selectedGrade);
+              showToast("Gemini AI로 수준별 변환을 완료했습니다.");
+            } catch (apiErr) {
+              console.warn("Gemini API 호출 실패, 로컬 엔진으로 전환:", apiErr);
+              result = runLocalConversion(text, state.selectedGrade);
+              showToast("AI 연결에 실패하여 로컬 엔진으로 안전하게 변환했습니다.");
+            }
+          } else {
+            // 약간의 시각적 피드백을 준 뒤 로컬 변환 실행
+            await new Promise(r => setTimeout(r, 240));
+            result = runLocalConversion(text, state.selectedGrade);
+            showToast(`${GRADE_CONFIG[state.selectedGrade].label} 수준으로 변환했습니다.`);
+          }
+
+          renderResult(result, text);
+          if (window.innerWidth <= 1024) {
+            el.outputContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        } finally {
+          el.convertBtn.disabled = false;
+          el.convertBtn.innerHTML = originalBtnHTML;
+        }
+      }
+
+      function loadSample(key) {
+        const sample = SAMPLES[key] || SAMPLES.climate;
+        el.sourceText.value = sample.text;
+        el.printTitle.textContent = `${sample.title} · 맞춤 읽기 자료`;
+        updateCharCount();
+        showToast(`'${sample.title}' 샘플 지문을 불러왔습니다.`);
+      }
+
+      // 샘플 버튼 클릭
+      el.sampleBar.addEventListener("click", e => {
+        const btn = e.target.closest(".sample-chip");
+        if (!btn) return;
+        loadSample(btn.dataset.sample);
+      });
+
+      el.quickSampleBtn.addEventListener("click", () => {
+        const keys = Object.keys(SAMPLES);
+        const nextKey = keys[Math.floor(Math.random() * keys.length)];
+        loadSample(nextKey);
+      });
+
+      el.emptySampleRunBtn.addEventListener("click", () => {
+        loadSample("climate");
+        handleConvert();
+      });
+
+      // 입력창 이벤트
+      el.sourceText.addEventListener("input", updateCharCount);
+      el.clearInputBtn.addEventListener("click", () => {
+        el.sourceText.value = "";
+        updateCharCount();
+        el.sourceText.focus();
+      });
+
+      // 학년 선택
+      el.gradeGrid.addEventListener("click", e => {
+        const card = e.target.closest(".grade-card");
+        if (!card) return;
+        setGrade(card.dataset.grade);
+      });
+
+      // 글자 크기 조절
+      document.querySelector(".font-size-group").addEventListener("click", e => {
+        const btn = e.target.closest("button[data-size]");
+        if (!btn) return;
+        setFontSize(btn.dataset.size);
+      });
+
+      // 보기 탭 전환
+      document.querySelector(".view-tabs").addEventListener("click", e => {
+        const tab = e.target.closest(".view-tab");
+        if (!tab) return;
+        setViewMode(tab.dataset.view);
+      });
+
+      el.optCompare.addEventListener("change", () => {
+        if (state.lastResult) {
+          setViewMode(el.optCompare.checked ? "split" : "single");
+        }
+      });
+
+      // 어휘 하이라이트 토글
+      el.toggleHighlightBtn.addEventListener("click", () => {
+        state.highlightEnabled = !state.highlightEnabled;
+        el.convertedBody.classList.toggle("no-highlight", !state.highlightEnabled);
+        el.toggleHighlightBtn.textContent = state.highlightEnabled
+          ? "🖍️ 어휘 강조: 켜짐"
+          : "🖍️ 어휘 강조: 꺼짐";
+      });
+
+      // 클립보드 전체 복사
+      el.copyResultBtn.addEventListener("click", async () => {
+        if (!state.lastResult) return;
+        const r = state.lastResult;
+        const gradeLabel = GRADE_CONFIG[state.selectedGrade].label;
+
+        let textOut = `[ReadFit Korea · ${gradeLabel} 맞춤 읽기 자료]\n\n`;
+        textOut += `■ 한 줄 요약\n${r.summary}\n\n`;
+        textOut += `■ 본문\n${r.paragraphs.join("\n\n")}\n\n`;
+
+        if (r.points?.length) {
+          textOut += `■ 문단별 독해 포인트\n${r.points.map((p, i) => `${i + 1}. ${p}`).join("\n")}\n\n`;
+        }
+        if (el.optVocab.checked && r.vocabs?.length) {
+          textOut += `■ 핵심 어휘\n${r.vocabs.map(v => `- ${v.word}: ${v.meaning} (예: ${v.example})`).join("\n")}\n\n`;
+        }
+        if (el.optQuiz.checked && r.quizzes?.length) {
+          textOut += `■ 독해 확인 질문\n`;
+          r.quizzes.forEach((q, i) => {
+            textOut += `Q${i + 1}. ${q.question}\n`;
+            if (q.choices?.length) {
+              q.choices.forEach((c, ci) => {
+                textOut += `  ${ci + 1}) ${c}\n`;
+              });
+            }
+            textOut += `  [해설] ${q.explanation}\n`;
+          });
+        }
+
+        try {
+          await navigator.clipboard.writeText(textOut);
+          showToast("변환된 본문과 수업 자료를 클립보드에 복사했습니다.");
+        } catch {
+          showToast("클립보드 복사 권한이 차단되어 수동 복사가 필요합니다.");
+        }
+      });
+
+      // 인쇄
+      el.printResultBtn.addEventListener("click", () => {
+        window.print();
+      });
+
+      // 퀴즈 인터랙션 (이벤트 위임)
+      el.quizList.addEventListener("click", e => {
+        const choiceBtn = e.target.closest(".quiz-choice-btn");
+        if (choiceBtn) {
+          const cIdx = Number(choiceBtn.dataset.cidx);
+          const ansIdx = Number(choiceBtn.dataset.ans);
+          const parent = choiceBtn.closest(".quiz-choices");
+          parent.querySelectorAll(".quiz-choice-btn").forEach(b => {
+            b.classList.remove("correct", "wrong");
+          });
+          if (cIdx === ansIdx) {
+            choiceBtn.classList.add("correct");
+            showToast("정답입니다!");
+          } else {
+            choiceBtn.classList.add("wrong");
+            showToast("다시 한 번 본문을 살펴보세요.");
+          }
+          return;
+        }
+
+        const toggleBtn = e.target.closest(".quiz-answer-toggle");
+        if (toggleBtn) {
+          const expEl = document.getElementById(toggleBtn.dataset.target);
+          if (expEl) {
+            const isShown = expEl.classList.toggle("show");
+            toggleBtn.textContent = isShown ? "정답 · 해설 숨기기" : "정답 · 해설 보기";
+          }
+        }
+      });
+
+      // 변환 실행
+      el.convertBtn.addEventListener("click", handleConvert);
+
+      // API 설정 모달
+      el.openApiModalBtn.addEventListener("click", () => {
+        el.geminiApiKey.value = state.apiKey;
+        el.geminiModel.value = state.model;
+        el.apiModal.classList.add("open");
+      });
+
+      el.closeApiModalBtn.addEventListener("click", () => {
+        el.apiModal.classList.remove("open");
+      });
+
+      el.apiModal.addEventListener("click", e => {
+        if (e.target === el.apiModal) el.apiModal.classList.remove("open");
+      });
+
+      el.saveApiKeyBtn.addEventListener("click", () => {
+        state.apiKey = el.geminiApiKey.value.trim();
+        state.model = el.geminiModel.value;
+        localStorage.setItem("readfit_gemini_key", state.apiKey);
+        localStorage.setItem("readfit_gemini_model", state.model);
+        updateEngineBadge();
+        el.apiModal.classList.remove("open");
+        showToast(state.apiKey ? "Gemini AI 설정이 저장되었습니다." : "로컬 규칙 엔진 모드로 설정되었습니다.");
+      });
+
+      el.clearApiKeyBtn.addEventListener("click", () => {
+        state.apiKey = "";
+        el.geminiApiKey.value = "";
+        localStorage.removeItem("readfit_gemini_key");
+        updateEngineBadge();
+        el.apiModal.classList.remove("open");
+        showToast("API 키를 삭제하고 로컬 모드로 전환했습니다.");
+      });
+
+      // 초기화
+      updateEngineBadge();
+      updateCharCount();
+      setGrade("elem_mid");
+    })();
+  </script>
+</body>
+</html>

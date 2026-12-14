@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>알뜰 장보기 미션</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#26324a;--paper:#fffdf6;--mint:#2bb58a;--mint-d:#1d8a68;--sun:#ffd24a;--coral:#ff6b5b;--line:#e6dfc9;--bg:#eef7f1;--soft:#fff6d6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Jua','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:17px;line-height:1.5}
+h1,h2,h3{margin:0;font-weight:400}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:16px 14px 120px}
+.screen{display:none}.screen.on{display:block}
+.btn{background:var(--mint);color:#fff;padding:12px 20px;border-radius:14px;box-shadow:0 4px 0 var(--mint-d)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--mint-d)}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.btn:disabled{background:#c9ced6;box-shadow:0 4px 0 #aab0ba;cursor:not-allowed;color:#fff}
+
+/* start */
+.hero{text-align:center;padding:26px 8px 10px}
+.hero h1{font-size:clamp(30px,7vw,46px);line-height:1.2}
+.hero p{margin:8px 0 0;color:#4d5b78}
+.name-row{display:flex;gap:8px;justify-content:center;align-items:center;margin:16px 0;flex-wrap:wrap}
+.name-row input{font:inherit;padding:10px 14px;border-radius:12px;border:2px solid var(--line);width:220px;max-width:100%;background:#fff}
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+.mission{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:6px;box-shadow:5px 5px 0 var(--ink);transition:transform .1s}
+.mission:hover{transform:translate(-2px,-2px)}
+.mission .em{font-size:52px;line-height:1}
+.mission h3{font-size:23px}
+.mission .bud{display:inline-block;align-self:flex-start;background:var(--sun);padding:2px 12px;border-radius:99px;font-size:19px}
+.mission small{color:#5a6785;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:14px}
+
+/* shop */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top h2{flex:1;font-size:24px}
+.small-btn{background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 8px;text-align:center}
+.card.has{border-color:var(--mint);background:#f0fbf6}
+.card .em{font-size:42px;line-height:1.1}
+.card .nm{font-size:18px;margin-top:2px}
+.card .un{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:12px;color:#6a7692}
+.card .pr{font-size:19px;color:var(--coral)}
+.qty{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.qty button{width:40px;height:40px;border-radius:50%;background:var(--sun);font-size:24px;line-height:1;box-shadow:0 3px 0 #d9a91c}
+.qty button:disabled{background:#eceff3;box-shadow:none;color:#aab0ba;cursor:not-allowed}
+.qty b{min-width:26px;font-weight:400;font-size:22px}
+
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.dock-in{max-width:960px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.stats span{display:block;font-size:12px;opacity:.75;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif}
+.stats b{font-weight:400;font-size:19px}
+.bar{height:10px;background:#3d4b6b;border-radius:99px;margin:8px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--mint);border-radius:99px;transition:width .2s}
+.over .bar i{background:var(--coral)}
+.over #remain{color:#ff9d92}
+.warn{display:none;background:var(--coral);padding:6px 10px;border-radius:10px;margin-bottom:8px;text-align:center}
+.over .warn{display:block}
+.dock-row{display:flex;gap:8px}
+.dock-row .btn{flex:1}
+.cartbox{margin-top:16px;background:var(--paper);border:2px dashed var(--line);border-radius:16px;padding:12px 14px}
+.cartbox h3{font-size:20px;margin-bottom:6px}
+.line{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dotted var(--line)}
+.line:last-child{border:0}
+.line .t{flex:1}
+.line button{background:#fff;border:2px solid var(--line);border-radius:8px;padding:2px 8px;font-size:14px}
+.empty{color:#7a85a0}
+
+/* result */
+.receipt{background:#fff;max-width:480px;margin:10px auto;padding:22px 20px;border:2px solid var(--ink);border-radius:6px;position:relative;font-family:'Malgun Gothic','Apple SD Gothic Neo',monospace,sans-serif}
+.receipt h2{font-family:'Jua','Malgun Gothic',sans-serif;text-align:center;font-size:28px}
+.receipt .meta{text-align:center;font-size:14px;color:#5a6785;margin-bottom:10px}
+.receipt hr{border:0;border-top:2px dashed var(--ink);margin:10px 0}
+.rl{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.rl.tot{font-size:18px;font-weight:700}
+.rl.rem{font-size:20px;font-weight:700;color:var(--mint-d)}
+.rl.rem.neg{color:var(--coral)}
+.reason{max-width:480px;margin:14px auto 0}
+.reason label{display:block;font-size:20px;margin-bottom:6px}
+.reason textarea{width:100%;min-height:150px;padding:12px;border-radius:14px;border:2px solid var(--ink);font:inherit;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:16px;resize:vertical;background:#fff}
+.tips{background:var(--soft);border-radius:12px;padding:8px 12px;margin-top:8px;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:14px}
+.tips p{margin:2px 0}
+.actions{max-width:480px;margin:14px auto;display:flex;gap:8px;flex-wrap:wrap}
+.actions .btn{flex:1 1 140px}
+#printReason{display:none}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+
+@media print{
+  body{background:#fff}
+  .wrap{padding:0}
+  .no-print,.dock,.toast{display:none!important}
+  .receipt{border:2px solid #000;max-width:none}
+  .reason textarea{display:none}
+  #printReason{display:block;white-space:pre-wrap;border:1px solid #000;padding:10px;border-radius:6px;font-family:'Malgun Gothic',sans-serif}
+  .reason label{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 1. 시작 -->
+  <section id="s-start" class="screen on">
+    <div class="hero">
+      <h1>🛒 알뜰 장보기 미션</h1>
+      <p>정해진 돈으로 꼭 필요한 것을 똑똑하게 골라 보아요!</p>
+    </div>
+    <div class="name-row">
+      <label for="stuName">내 이름</label>
+      <input id="stuName" maxlength="10" placeholder="이름을 써 주세요 (선택)">
+    </div>
+    <div class="missions" id="missionList"></div>
+  </section>
+
+  <!-- 2. 쇼핑 -->
+  <section id="s-shop" class="screen">
+    <div class="top">
+      <button class="small-btn" id="backBtn">← 미션 다시 고르기</button>
+    </div>
+    <div class="top"><h2 id="shopTitle"></h2></div>
+    <p id="shopGoal" style="margin:0 0 12px;color:#4d5b78"></p>
+    <div class="grid" id="grid"></div>
+    <div class="cartbox">
+      <h3>🧺 내 장바구니</h3>
+      <div id="cartList"></div>
+    </div>
+  </section>
+
+  <!-- 3. 결과 -->
+  <section id="s-result" class="screen">
+    <div class="receipt" id="receipt"></div>
+    <div class="reason">
+      <label for="reason">이 물건들을 선택한 이유를 작성해주세요</label>
+      <textarea id="reason" placeholder="예) 카레에 꼭 필요한 재료를 먼저 골랐고, 남은 돈으로 …"></textarea>
+      <div id="printReason"></div>
+      <div class="tips no-print" id="tips"></div>
+    </div>
+    <div class="actions no-print">
+      <button class="btn" id="printBtn">🖨️ 인쇄 / PDF 저장</button>
+      <button class="btn alt" id="copyBtn">📋 결과 복사</button>
+      <button class="btn alt" id="saveBtn">💾 글 파일로 저장</button>
+      <button class="btn alt" id="editBtn">← 장바구니 고치기</button>
+      <button class="btn alt" id="againBtn">🔄 새 미션 하기</button>
+    </div>
+  </section>
+</div>
+
+<!-- 하단 도크 -->
+<div class="dock no-print" id="dock" style="display:none">
+  <div class="dock-in" id="dockIn">
+    <div class="warn" role="alert">⚠️ 예산을 넘었어요! 물건을 줄여 보세요.</div>
+    <div class="stats">
+      <div><span>예산</span><b id="budget">0원</b></div>
+      <div><span>쓴 돈 (<em id="count" style="font-style:normal">0</em>개)</span><b id="spent">0원</b></div>
+      <div><span>남은 돈</span><b id="remain">0원</b></div>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="dock-row">
+      <button class="btn alt" id="clearBtn">비우기</button>
+      <button class="btn" id="submitBtn" disabled>제출하기</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const MISSIONS = [
+  {id:'curry', emoji:'🍛', title:'카레 만들기', budget:15000,
+   goal:'가족 4명이 먹을 카레를 만들 재료를 골라요. 꼭 필요한 재료는 무엇일까요?',
+   items:[
+    ['🥔','감자','1개',500],['🥕','당근','1개',700],['🧅','양파','1개',600],['🍛','카레 가루','1봉',2500],
+    ['🍗','닭고기','1팩',5500],['🥩','쇠고기','1팩',9000],['🍚','쌀','1kg',3500],['🥦','브로콜리','1송이',2000],
+    ['🥚','달걀','6개',2000],['🥛','우유','1팩',2500],['🍪','과자','1봉',1800],['🥤','콜라','1병',2000],['🍦','아이스크림','1개',1500]]},
+  {id:'camp', emoji:'⛺', title:'여름 캠핑 준비하기', budget:30000,
+   goal:'1박 2일 가족 캠핑에 필요한 먹거리와 준비물을 골라요. 안전과 즐거움을 모두 생각해 보세요.',
+   items:[
+    ['🥓','삼겹살','1팩',8000],['🌭','소시지','1봉',4000],['🥬','상추','1봉',2000],['🔥','숯','1봉',6000],
+    ['💧','생수','6병',2500],['🥤','음료수','1병',1800],['🍉','수박','1/4통',4000],['🍡','마시멜로','1봉',2500],
+    ['🔦','랜턴','1개',5000],['🧴','모기 기피제','1개',4000],['🪑','접이식 의자','1개',12000],['🎲','보드게임','1개',8000],['🧻','물티슈','1팩',1500]]},
+  {id:'party', emoji:'🎂', title:'친구 생일파티 준비하기', budget:40000,
+   goal:'친구 5명을 초대한 생일파티! 모두가 즐거운 파티가 되도록 골라 보아요.',
+   items:[
+    ['🎂','케이크','1개',12000],['🕯️','초','1세트',1500],['🎈','풍선','1봉',2000],['🎩','고깔모자','1개',500],
+    ['🍕','피자','1판',9000],['🍗','닭강정','1팩',6000],['🍿','팝콘','1봉',2500],['🍪','쿠키','1봉',3000],
+    ['🧃','주스','1병',2000],['🍬','사탕','1봉',2000],['🎁','작은 선물','1개',5000],['🎀','포장지','1장',1500],['💌','생일 카드','1장',1000]]}
+];
+
+const $ = id => document.getElementById(id);
+const won = n => n.toLocaleString('ko-KR') + '원';
+let mission = null, cart = {};
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  $(id).classList.add('on');
+  $('dock').style.display = id==='s-shop' ? 'block' : 'none';
+  window.scrollTo(0,0);
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+
+/* 시작 */
+$('missionList').innerHTML = MISSIONS.map(m=>`
+  <button class="mission" data-id="${m.id}">
+    <span class="em">${m.emoji}</span>
+    <h3>${m.title}</h3>
+    <span class="bud">예산 ${won(m.budget)}</span>
+    <small>${m.goal}</small>
+  </button>`).join('');
+$('missionList').addEventListener('click',e=>{
+  const b=e.target.closest('.mission'); if(!b) return;
+  mission = MISSIONS.find(m=>m.id===b.dataset.id); cart = {}; startShop();
+});
+
+/* 쇼핑 */
+function startShop(){
+  $('shopTitle').textContent = mission.emoji+' '+mission.title;
+  $('shopGoal').textContent = mission.goal;
+  $('grid').innerHTML = mission.items.map((it,i)=>`
+    <div class="card" id="c${i}">
+      <div class="em" aria-hidden="true">${it[0]}</div>
+      <div class="nm">${it[1]}</div>
+      <div class="un">${it[2]}</div>
+      <div class="pr">${won(it[3])}</div>
+      <div class="qty">
+        <button data-i="${i}" data-d="-1" aria-label="${it[1]} 하나 빼기">−</button>
+        <b id="q${i}">0</b>
+        <button data-i="${i}" data-d="1" aria-label="${it[1]} 하나 담기">+</button>
+      </div>
+    </div>`).join('');
+  show('s-shop'); render();
+}
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  change(+b.dataset.i, +b.dataset.d);
+});
+function change(i,d){
+  const q = Math.max(0, Math.min(20,(cart[i]||0)+d));
+  if(q) cart[i]=q; else delete cart[i];
+  render();
+}
+function totals(){
+  let spent=0,count=0;
+  for(const i in cart){spent+=mission.items[i][3]*cart[i];count+=cart[i]}
+  return {spent,count,remain:mission.budget-spent};
+}
+function render(){
+  const {spent,count,remain}=totals();
+  mission.items.forEach((it,i)=>{
+    const q=cart[i]||0;
+    $('q'+i).textContent=q;
+    $('c'+i).classList.toggle('has',q>0);
+    document.querySelector(`button[data-i="${i}"][data-d="-1"]`).disabled = q===0;
+  });
+  $('budget').textContent=won(mission.budget);
+  $('spent').textContent=won(spent);
+  $('remain').textContent=(remain<0?'-':'')+won(Math.abs(remain));
+  $('count').textContent=count;
+  $('barFill').style.width=Math.min(100,spent/mission.budget*100)+'%';
+  $('dockIn').classList.toggle('over',remain<0);
+  $('submitBtn').disabled = remain<0 || count===0;
+  const keys=Object.keys(cart);
+  $('cartList').innerHTML = keys.length ? keys.map(i=>{
+    const it=mission.items[i];
+    return `<div class="line"><span class="t">${it[0]} ${it[1]} × ${cart[i]}</span><span>${won(it[3]*cart[i])}</span><button data-rm="${i}" aria-label="${it[1]} 빼기">취소</button></div>`;
+  }).join('') : '<p class="empty">아직 담은 물건이 없어요. + 버튼을 눌러 보세요!</p>';
+}
+$('cartList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rm]'); if(!b) return;
+  delete cart[b.dataset.rm]; render();
+});
+$('clearBtn').onclick=()=>{ if(Object.keys(cart).length && confirm('장바구니를 모두 비울까요?')){cart={};render()} };
+$('backBtn').onclick=()=>{ if(!Object.keys(cart).length || confirm('지금까지 담은 물건이 사라져요. 처음으로 갈까요?')) show('s-start') };
+
+/* 결과 */
+function buildReceipt(){
+  const {spent,remain,count}=totals();
+  const name=$('stuName').value.trim();
+  const today=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+  const rows=Object.keys(cart).map(i=>{
+    const it=mission.items[i];
+    return `<div class="rl"><span>${it[0]} ${it[1]} ${won(it[3])} × ${cart[i]}</span><span>${won(it[3]*cart[i])}</span></div>`;
+  }).join('');
+  $('receipt').innerHTML=`
+    <h2>🧾 구매 영수증</h2>
+    <div class="meta">${today}${name?' · '+escapeHtml(name):''}</div>
+    <hr>
+    <div class="rl"><span>미션</span><span>${mission.emoji} ${mission.title}</span></div>
+    <div class="rl"><span>예산</span><span>${won(mission.budget)}</span></div>
+    <hr>${rows}<hr>
+    <div class="rl"><span>총 ${count}개</span><span></span></div>
+    <div class="rl tot"><span>사용 금액</span><span>${won(spent)}</span></div>
+    <div class="rl rem ${remain<0?'neg':''}"><span>남은 잔액</span><span>${won(remain)}</span></div>`;
+  const pct=Math.round(spent/mission.budget*100);
+  $('tips').innerHTML=`<p>💡 이런 점을 생각하며 써 보세요.</p>
+    <p>• 꼭 필요한 것과 갖고 싶은 것을 어떻게 나눴나요?</p>
+    <p>• 예산의 ${pct}%를 썼어요. 남긴 돈(또는 아낀 돈)은 어떻게 쓰면 좋을까요?</p>
+    <p>• 가격이 비슷한 물건 중에서 왜 이것을 골랐나요?</p>`;
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('submitBtn').onclick=()=>{ if($('submitBtn').disabled) return; buildReceipt(); show('s-result') };
+$('editBtn').onclick=()=>show('s-shop');
+$('againBtn').onclick=()=>{ if(confirm('새 미션을 시작할까요? 지금 결과는 사라져요.')){ $('reason').value=''; cart={}; show('s-start') } };
+
+/* 내보내기 */
+function plainText(){
+  const {spent,remain,count}=totals();
+  const name=$('stuName').value.trim();
+  const lines=[`[구매 영수증] ${mission.title}`, name?`이름: ${name}`:null, `예산: ${won(mission.budget)}`, '------------------'];
+  Object.keys(cart).forEach(i=>{const it=mission.items[i];lines.push(`${it[0]} ${it[1]} ${won(it[3])} x ${cart[i]} = ${won(it[3]*cart[i])}`)});
+  lines.push('------------------',`총 ${count}개`,`사용 금액: ${won(spent)}`,`남은 잔액: ${won(remain)}`,'',
+    '[이 물건들을 선택한 이유]', $('reason').value.trim() || '(작성하지 않았어요)');
+  return lines.filter(l=>l!==null).join('\n');
+}
+$('printBtn').onclick=()=>window.print();
+window.addEventListener('beforeprint',()=>{ $('printReason').textContent = $('reason').value.trim() || '(작성하지 않았어요)' });
+$('copyBtn').onclick=async()=>{
+  const t=plainText();
+  try{ await navigator.clipboard.writeText(t); toast('복사했어요! 붙여넣기 해 보세요 📋') }
+  catch(e){
+    const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');toast('복사했어요! 📋')}catch(_){toast('복사하지 못했어요. 인쇄 기능을 써 보세요.')}
+    ta.remove();
+  }
+};
+$('saveBtn').onclick=()=>{
+  const blob=new Blob(['\ufeff'+plainText()],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='구매영수증_'+mission.title.replace(/\s/g,'')+'.txt';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('파일로 저장했어요 💾');
+};
+</script>
+</body>
+</html>
